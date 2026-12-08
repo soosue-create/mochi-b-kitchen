@@ -227,6 +227,11 @@ if(v==="hacks"){
 }
 if(r.guide){$("#article").addEventListener("click",e=>{const b=e.target.closest(".modes .chip");if(!b)return;$("#article").dataset.mode=b.dataset.m;b.parentNode.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));});}
 document.addEventListener("click",e=>{const b=e.target.closest(".yt-play");if(!b)return;const box=b.parentNode;const f=document.createElement("iframe");f.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(box.dataset.yt)}?autoplay=1&playsinline=1&rel=0`;f.title=box.dataset.title||"YouTube video";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;box.replaceChildren(f);});
+const nav=$(".nav"),mb=$(".menu-btn");
+const setMenu=o=>{nav.classList.toggle("open",o);mb.setAttribute("aria-expanded",o);};
+mb.addEventListener("click",()=>setMenu(!nav.classList.contains("open")));
+document.addEventListener("click",e=>{if(nav.classList.contains("open")&&!nav.contains(e.target))setMenu(false);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open")){setMenu(false);mb.focus();}});
 const cf=$("#cf");
 if(cf)cf.addEventListener("submit",async e=>{e.preventDefault();const t=`Hi Mochi B., I'm ${$("#cf-name").value}. ${$("#cf-msg").value}`;
  try{await navigator.clipboard.writeText(t);$("#cf-out").textContent="Copied! Paste it into a Facebook message to Mochi B.";}catch(err){$("#cf-out").textContent="Couldn't copy automatically. Select your message and copy it yourself.";}});

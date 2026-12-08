@@ -16,6 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 {{JSONLD}}
 <link rel="icon" href="/mons-bee-face.webp">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -47,10 +48,22 @@ header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
 .logo img{width:40px;height:40px}
 .nav a.l{text-decoration:none;font-weight:700;padding:10px 4px;border-bottom:3px solid transparent}
 .nav a.l[aria-current]{border-color:var(--sun)}
+.nav{position:relative}.links{display:flex;flex-wrap:wrap;gap:6px 18px}
+.menu-btn{display:none;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #ffffff55;background:transparent;color:#fff;font:800 16px Nunito,sans-serif;cursor:pointer}
+.menu-btn svg{width:22px;height:22px}.menu-btn .x{display:none}.nav.open .menu-btn .x{display:block}.nav.open .menu-btn .bars{display:none}
+@media(max-width:760px){
+.js .menu-btn{display:inline-flex}
+.js .links{display:none;position:absolute;left:max(5vw,16px);right:max(5vw,16px);top:calc(100% + 6px);flex-direction:column;gap:0;background:var(--deep);border-radius:20px;padding:6px 18px 10px;box-shadow:0 18px 40px #0005}
+.js .nav.open .links{display:flex}
+.js .nav a.l{padding:14px 2px;border-bottom:1px solid #ffffff22}.js .nav a.l:last-child{border-bottom:0}
+.js .nav a.l[aria-current]{color:var(--sun);border-bottom-color:#ffffff22}
+.logo{font-size:24px}.logo img{width:36px;height:36px}
+}
 </style>
 <header><nav class="nav" aria-label="Main">
 <a class="logo" href="/"><img src="/mons-bee-face.webp" alt="" width="40" height="40" style="border-radius:50%;object-fit:cover;background:#fff">Mochi B.</a>
-<a class="l" href="/" data-k="home">Home</a><a class="l" href="/recipes/" data-k="recipes">Recipes</a><a class="l" href="/kitchen-hacks/" data-k="hacks">Kitchen Hacks</a><a class="l" href="/about/" data-k="about">About</a><a class="l" href="/contact/" data-k="contact">Contact</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Menu</button>
+<div class="links" id="nav-links"><a class="l" href="/" data-k="home">Home</a><a class="l" href="/recipes/" data-k="recipes">Recipes</a><a class="l" href="/kitchen-hacks/" data-k="hacks">Kitchen Hacks</a><a class="l" href="/about/" data-k="about">About</a><a class="l" href="/contact/" data-k="contact">Contact</a></div>
 </nav></header>
 
 <main>

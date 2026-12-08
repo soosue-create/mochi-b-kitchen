@@ -43,7 +43,7 @@ header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
 </style>
 <header><nav class="nav" aria-label="Main">
 <a class="logo" href="#home"><img src="mons-bee-face.webp" alt="" width="40" height="40" style="border-radius:50%;object-fit:cover;background:#fff">Mochi B.</a>
-<a class="l" href="#home">Home</a><a class="l" href="#recipes">Recipes</a><a class="l" href="#hacks">Hacks</a><a class="l" href="#about">About</a><a class="l" href="#contact">Contact</a>
+<a class="l" href="#home">Home</a><a class="l" href="#recipes">Recipes</a><a class="l" href="#hacks">Kitchen Hacks</a><a class="l" href="#about">About</a><a class="l" href="#contact">Contact</a>
 </nav></header>
 
 <main>
@@ -74,6 +74,7 @@ header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
 <h2 style="margin-top:48px">Find a recipe by category</h2>
 <div class="catrow" id="home-cats"></div>
 <div class="tipband"><div><h2>Kitchen hacks you'll love</h2><p>Clever ways to use parchment, foil, cling film and more, beyond the usual.</p></div><a class="btn" href="#hacks">See all hacks</a></div>
+<div id="home-feat"></div>
 <div class="tipgrid" id="home-tips"></div>
 </div></div>
 </section>
@@ -137,13 +138,21 @@ ol.steps{padding-left:1.2em}ol.steps li{margin-bottom:14px}ol.steps b{display:bl
 .vs b{display:block;font:800 18px "Baloo 2",sans-serif;margin-bottom:4px}
 .howpic{margin:16px 0 22px;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}.howpic img{display:block;width:100%;height:auto}
 .safe{border:2px dashed var(--coral);border-radius:16px;padding:12px 16px;margin:18px 0}
-@media(max-width:600px){.vs{grid-template-columns:1fr}}
+.feat{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;text-decoration:none;margin:22px 0 26px}
+.feat img{display:block;width:100%;height:auto;border-radius:18px}.feat small{color:var(--blue);font-weight:800}.feat p{margin:0;color:var(--soft)}.feat:hover h3{text-decoration:underline}
+.gpic{display:block;width:100%;max-width:480px;height:auto;margin:16px auto;border-radius:22px}
+.gnum{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff;font:800 19px "Baloo 2",sans-serif;margin-right:10px;vertical-align:middle}
+.modes{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 18px;margin:20px 0}.modes b{font:700 20px "Baloo 2",sans-serif;margin-right:auto}
+#article[data-mode=pro] .m-home,#article[data-mode=home] .m-pro{display:none}
+.match{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}.match div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}.match small{display:block;color:var(--blue);font-weight:800}
+@media(max-width:600px){.vs{grid-template-columns:1fr}.feat{grid-template-columns:1fr}}
 </style>
 <div class="tiphero band"><div class="wrap">
 <h1>Kitchen Hacks</h1>
 <p>Parchment, foil, cling film, freezer paper and more can do a lot more than you think. Here are my favourite kitchen hacks, tried and tested in my own kitchen.</p>
 </div></div>
 <div class="band"><div class="wrap">
+<div id="feat-guides"></div>
 <div class="filters" id="tip-filters" role="group" aria-label="Filter hacks by brand"></div>
 <div class="tipgrid" id="all-tips"></div>
 <p class="note">Sample hacks to show the layout. Replace them with your own.</p>
@@ -223,7 +232,11 @@ const PRODUCTS = {
  jishinsLiner:{brand:"Jishins",name:"Tempura Paper Liner",url:P+"2000-pcs-jishins-tempura-paper-liner"},
  jishinsOil:{brand:"Jishins",name:"Oil-Absorbent Gourmet Paper",url:P+"jishins-oil-absorbent-gourmet-paper-cartondealdeal"},
  nagaawaM75:{brand:"Nagaawa",name:"M75 Aluminium Foil",url:P+"nagaawa-m75-aluminium-foil-6-rolls"},
- nagaawaF300:{brand:"Nagaawa",name:"F300 Cling Film",url:P+"nagaawa-f300-cling-film-6-rolls"}
+ nagaawaF300:{brand:"Nagaawa",name:"F300 Cling Film",url:P+"nagaawa-f300-cling-film-6-rolls"},
+ hagensP500:{brand:"Hagen's",name:"P500 Parchment Paper (Jumbo Roll)",url:P+"6-rolls-hagens-p500-parchment-paper-jumbo-roll"},
+ hagensPP6040:{brand:"Hagen's",name:"PP6040 Parchment Sheets",url:P+"hagens-pp6040-parchment-sheet-cartondeal"},
+ hagensVG8K:{brand:"Hagen's",name:"VG8K Powder-Free Vinyl Gloves",url:P+"10-boxes-hagen-s-vg8k-powder-free-vinyl-gloves"},
+ blueskyHDPE:{brand:"BlueSky",name:"Disposable HDPE Plastic Gloves",url:P+"bluesky-hdpe-gloves"}
 };
 const POSTS = [
  {id:"prawn-tempura",title:"Crispy prawn tempura at home, light and not oily",date:"7 Dec 2026",cat:"Japanese",col:"#ff5a4e",icon:"tempura",img:"prawn-tempura.webp",alt:"Golden prawn tempura and vegetable tempura on paper in a bamboo basket, with dipping sauce and grated radish",
@@ -272,6 +285,47 @@ const TIPS = [
   steps:["Separate the bananas or keep the bunch whole.","Wrap the stem ends tightly with a small piece of cling film.","Store at room temperature, away from other fruit."],safe:""},
  {id:"hack-craft-mat",product:"kobensFZ",title:"Use freezer paper as a mess-free craft mat",usual:"Wrapping meat and separating patties for the freezer.",clever:"A wipe-clean table cover for kids' painting, clay and baking-decorating sessions.",
   steps:["Roll out freezer paper with the shiny, coated side facing up.","Tape the corners to the table.","When you're done, roll it up and throw it away."],safe:""}
+];
+// ================================
+// ===== Edit your kitchen guides here (longer Kitchen Hacks posts) =====
+const GUIDES = [
+ {id:"kitchen-must-haves",title:"6 kitchen must-haves for pro and home kitchens",date:"8 Dec 2026",img:"guide-dessert.webp",alt:"Dessert table with strawberry cake, eclairs, tarts and macarons",
+  intro:"Café, cloud kitchen, food truck or just dinner for the family, every good kitchen has the same secret: the small essentials are always within reach. These are the six I keep stocked, and they work just as hard on a restaurant line as on my home counter.",
+  facts:["6 must-haves","Pro & home tips","5 min read"],
+  items:[
+   {products:["hagensP500","hagensPP6040"],title:"Line every tray with PFAS-free parchment",img:"guide-parchment.webp",alt:"Hagen's parchment paper range: PP6040 sheets and P310, P450 and P500 rolls",
+    text:"Parchment is the quiet hero of my kitchen. Hagen's is silicone-coated on both sides, so either side is non-stick, and it's PFAS-free, which I care about when paper touches hot food.",
+    why:["Cakes, tarts and macarons lift off cleanly, no greasing","Tray lined means clean-up takes seconds","Perfect for steaming fish or veg in a parcel","Comes as rolls or pre-cut 60 × 40 cm sheets"],
+    pro:"The P500 jumbo roll cuts to any tray size. Too busy to cut? PP6040 sheets fit standard 60 × 40 cm trays.",
+    home:"One roll lasts ages. I use it for weekend cakes, air-fryer liners and lunchbox wraps."},
+   {products:["kobensV101"],title:"Give every job its own colour of cloth",img:"guide-kobens-v101.webp",alt:"KoBens V101 3rd Generation kitchen cloth in pink, blue and green",
+    text:"One cloth for everything is how cross-contamination starts. KoBens V101 comes in pink, blue and green, so each colour gets its own job. The 3rd generation is versatile, low-lint and, according to the box, 3X more absorbent.",
+    why:["HACCP & GMP ready, colour-coded by zone","Low-lint, so glasses and cutlery shine","One cloth for wiping, scrubbing and drying","24 pieces per box"],
+    pro:"Make colours part of staff training, like blue for front of house and pink for raw meat, and keep a box at every station.",
+    home:"I use one colour for dishes and another for counters and the stove. Easy habit, cleaner kitchen."},
+   {products:["hagensVG7","hagensVG8K"],title:"Plate like a pro with vinyl gloves",img:"guide-vinyl-gloves.webp",alt:"Hagen's VG7 powder-free vinyl gloves on a steel counter",
+    text:"For plating, garnishing and anything ready-to-eat. A comfortable fit, reliable protection and no powder left on the food.",
+    why:["Powder-free: nothing ends up on the plate","Latex-free, kinder for anyone with allergies","Snug enough for fiddly plating","Quick to swap between tasks"],
+    pro:"Keep a box at the pass and at every prep station so changing gloves is effortless.",
+    home:"My go-to for marinating meat, chopping chillies and shaping burger patties."},
+   {products:["kobensB533"],title:"Wrap BBQ in pink butcher paper, not foil",img:"guide-butcher-paper.webp",alt:"KoBens B533 pink butcher paper roll and box",
+    text:"Ask any pitmaster. Unbleached and unwaxed, pink butcher paper breathes: smoke and steam escape while the meat stays juicy. Foil traps the steam and softens that beautiful crust.",
+    why:["Keeps brisket and ribs bark crisp","Unbleached and unwaxed","Doubles as a rustic liner for boards and trays","Great for wrapping fresh meat"],
+    pro:"A must for BBQ joints, butcheries and burger bars, in the smoker and on the serving tray.",
+    home:"It makes a weekend BBQ platter look restaurant-ready."},
+   {products:["kobensFZ"],title:"Say bye to freezer burn",img:"guide-freezer-paper.webp",alt:"KoBens freezer paper boxes in front of a food truck",
+    text:"Freezer burn wastes good food and money. The coated side locks moisture in and air out, and I can write on the paper side.",
+    why:["Protects meat, seafood and patties","Portions stay separate, thaw only what you need","Label it for first in, first out","Less plastic than bags and cling wrap"],
+    pro:"Pre-portion patties, steaks and fillets. Food trucks love the neat, stackable packs.",
+    home:"Perfect for bulk-buy meat and batch cooking. Wrap, label, freeze, done."},
+   {products:["blueskyHDPE"],title:"Slip-on gloves for sandwiches and buffets",img:"guide-bluesky-gloves.webp",alt:"BlueSky disposable plastic gloves beside a grilled chicken sandwich",
+    text:"For quick, high-turnover jobs like sandwiches, buffets and bread. Slip on, slip off. Thicker HDPE means they last longer than flimsy ones.",
+    why:["Food-contact safe and non-toxic","Thicker HDPE resists tearing","Free size fits most hands","Budget-friendly for frequent changes"],
+    pro:"A must for sandwich bars, buffets, hawker stalls and food trucks, where gloves change constantly.",
+    home:"I keep a pack by the counter for tossing salad, shaping rice balls and handling raw chicken."}
+  ],
+  match:[["Baking & tray lining","Hagen's Parchment Paper"],["Wiping & zone cleaning","KoBens V101 Kitchen Cloth"],["Plating ready-to-eat food","Hagen's Vinyl Gloves"],["Smoking & grilling","KoBens Pink Butcher Paper"],["Portioning & freezing","KoBens Freezer Paper"],["Sandwiches & buffets","BlueSky Plastic Gloves"]],
+  tags:["kitchenhacks","Hagens","KoBens","BlueSky","homecooking"]}
 ];
 // ================================
 
@@ -327,16 +381,38 @@ ${t.safe?`<div class="safe"><strong>Safety first:</strong> ${esc(t.safe)}</div>`
 <div class="byline">${avatar}<div><strong>Mochi B.</strong><br>Got your own kitchen hack? Share it with me on <a href="https://www.facebook.com/profile.php?id=61590637085526">Facebook</a>.</div></div>
 <p><a href="#hacks">← All kitchen hacks</a></p>`};
 
+const gcols=["#ff5a4e","#2f5be0","#2f8a3a"];
+const featCard=g=>`<a class="feat" href="#${g.id}"><img src="${g.img}" alt="${esc(g.alt)}" loading="lazy"><div><small>Kitchen guide · ${esc(g.date)}</small><h3>${esc(g.title)}</h3><p>${esc(g.intro.split(". ")[0])}.</p></div></a>`;
+$("#feat-guides").innerHTML=GUIDES.map(featCard).join("");
+$("#home-feat").innerHTML=GUIDES.slice(0,1).map(featCard).join("");
+const toolCard=k=>{const x=PRODUCTS[k];return `<div class="tool"><small style="color:var(--blue);font-weight:800">${esc(x.brand)}</small><b>${esc(x.name)}</b><a class="btn" href="${x.url}">Buy now</a></div>`};
+const guidePage=g=>`<img class="gpic" src="${g.img}" alt="${esc(g.alt)}"><div class="meta">Kitchen Hacks · ${esc(g.date)} · by Mochi B.</div><h1>${esc(g.title)}</h1><p>${esc(g.intro)}</p>
+<div class="facts">${g.facts.map(f=>`<span>${esc(f)}</span>`).join("")}</div>
+<div class="modes" role="group" aria-label="Show tips for"><b>Show my tips for a…</b><button class="chip" data-m="pro" aria-pressed="true">Commercial kitchen</button><button class="chip" data-m="home" aria-pressed="false">Home kitchen</button></div>
+${g.items.map((it,i)=>`<h2><span class="gnum" style="background:${gcols[i%3]}">${i+1}</span>${esc(it.title)}</h2>
+<div class="meta">${esc([...new Set(it.products.map(k=>PRODUCTS[k].brand))].join(" & "))}</div>
+<img class="gpic" src="${it.img}" alt="${esc(it.alt)}" loading="lazy"><p>${esc(it.text)}</p>
+<ul>${it.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>
+<div class="tip"><span class="m-pro"><strong>Mochi B.'s tip (commercial):</strong> ${esc(it.pro)}</span><span class="m-home"><strong>Mochi B.'s tip (home):</strong> ${esc(it.home)}</span></div>
+<div class="used">${it.products.map(toolCard).join("")}</div>`).join("")}
+<h2>Quick match: which one for which job?</h2><div class="match">${g.match.map(([j,n])=>`<div><small>${esc(j)}</small><b>${esc(n)}</b></div>`).join("")}</div>
+<p>Everything here is on <a href="https://www.golaa.com.my/product">Golaa Store</a>, with carton deals for businesses and <a href="https://www.golaa.com.my/small-quantity">smaller packs</a> for home cooks.</p>
+<div class="tags">${g.tags.map(t=>`<span>#${esc(t)}</span>`).join("")}</div>
+<div class="byline">${avatar}<div><strong>Mochi B.</strong><br>Home cook and baker sharing easy recipes from Malaysia. <a href="#about">More about me</a></div></div>
+<p><a href="#hacks">← All kitchen hacks</a></p>`;
+$("#article").addEventListener("click",e=>{const b=e.target.closest(".modes .chip");if(!b)return;$("#article").dataset.mode=b.dataset.m;b.parentNode.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));});
+
 $("#cf").addEventListener("submit",async e=>{e.preventDefault();const t=`Hi Mochi B., I'm ${$("#cf-name").value}. ${$("#cf-msg").value}`;
  try{await navigator.clipboard.writeText(t);$("#cf-out").textContent="Copied! Paste it into a Facebook message to Mochi B.";}catch(err){$("#cf-out").textContent="Couldn't copy automatically. Select your message and copy it yourself.";}});
 $("#yr").textContent=new Date().getFullYear();
 
 const show=()=>{
- const h=location.hash.slice(1)||"home";const post=POSTS.find(p=>p.id===h);const tip=TIPS.find(t=>t.id===h);
- const v=(post||tip)?"post":(["home","recipes","hacks","about","contact"].includes(h)?h:"home");
+ const h=location.hash.slice(1)||"home";const post=POSTS.find(p=>p.id===h);const tip=TIPS.find(t=>t.id===h);const guide=GUIDES.find(g=>g.id===h);
+ const v=(post||tip||guide)?"post":(["home","recipes","hacks","about","contact"].includes(h)?h:"home");
  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
- document.querySelectorAll(".nav a.l").forEach(a=>{if(a.getAttribute("href")==="#"+(post?"recipes":tip?"hacks":v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
- if(post){$("#article").innerHTML=article(post);document.title=post.title+" | Mochi B.";}else if(tip){$("#article").innerHTML=tipPage(tip);document.title=tip.title+" | Mochi B.";}else document.title="Mochi B. Kitchen";
+ document.querySelectorAll(".nav a.l").forEach(a=>{if(a.getAttribute("href")==="#"+(post?"recipes":(tip||guide)?"hacks":v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+ $("#article").dataset.mode="pro";
+ if(post){$("#article").innerHTML=article(post);document.title=post.title+" | Mochi B.";}else if(tip){$("#article").innerHTML=tipPage(tip);document.title=tip.title+" | Mochi B.";}else if(guide){$("#article").innerHTML=guidePage(guide);document.title=guide.title+" | Mochi B.";}else document.title="Mochi B. Kitchen";
  if(v==="hacks")drawTips();
  if(v==="recipes")drawList();
  window.scrollTo(0,0);

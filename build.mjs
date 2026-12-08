@@ -114,7 +114,7 @@ for (const pg of pages) {
 fs.writeFileSync(path.join(out, "404.html"), render({ urlPath: "/", title: "Page not found | Mochi B. Kitchen", desc: "This page doesn't exist. Find easy recipes and kitchen hacks on Mochi B. Kitchen.", image: "/mons-bee.webp" }, { noindex: true }));
 
 for (const f of fs.readdirSync(root)) {
-  if (/\.(webp|png|jpe?g|svg|ico)$/i.test(f) || f === "site.js") fs.copyFileSync(path.join(root, f), path.join(out, f));
+  if (/\.(webp|png|jpe?g|svg|ico)$/i.test(f) || f === "site.js" || /^google[0-9a-f]+\.html$/.test(f)) fs.copyFileSync(path.join(root, f), path.join(out, f));
 }
 const today = new Date().toISOString().slice(0, 10);
 const urls = pages.map(pg => `  <url><loc>${SITE}${pg.urlPath}</loc><lastmod>${pg.date || today}</lastmod></url>`).join("\n");

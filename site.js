@@ -85,6 +85,7 @@ const GUIDES = [
  {id:"golaa-store",path:"/golaa-store/",listed:false,label:"Guide",title:"Kitchen supplies by the carton for small food businesses, caterers and events",date:"8 Dec 2026",img:"golaa-same-day-delivery.webp",showCover:true,alt:"Golaa banner: same day delivery within Klang Valley for orders placed before 11 am, with Mochi B. driving a Golaa delivery truck",
   intro:"Running a café, a catering job or a weekend event means you can't run out of gloves, parchment or cloths halfway through service. That's when I order from Golaa Store, usually just one or two cartons at a time. Full disclosure: Golaa Mochi is the home-cooking blog of Golaa Store, so yes, I'm biased. Here's exactly how it works, so you can decide for yourself.",
   facts:["Carton deals","Same-day delivery in Klang Valley","Ready stock in PJ"],
+  perks:[["icon-delivery.webp","Same-day delivery in Klang Valley"],["icon-carton.webp","Buy by carton or small quantity"],["icon-pickup.webp","Self pick-up in PJ"],["icon-certified.webp","Quality & food safety"],["icon-exchange.webp","1-to-1 exchange"],["icon-whatsapp.webp","WhatsApp support"],["icon-secure-payment.webp","Secure payment"]],
   items:[
    {title:"Carton deals sized for small businesses",
     text:"You don't need to be a big restaurant chain to buy by the carton. Most small cafés, caterers and event teams I know order one or two cartons at a time: enough for a busy week or one big event, with a better price per piece than buying small packs."},
@@ -99,15 +100,18 @@ const GUIDES = [
    {title:"Self pick-up in PJ for last-minute top-ups",
     text:"Prefer to collect? Self pick-up orders are ready within 24 hours. Pick-up is Monday to Friday, 10 am to 4 pm (not on weekends or public holidays), at No. 69G, Jalan PJS 1/50, Petaling Utama Avenue, 46150 Petaling Jaya, Selangor.",
     why:["You're notified by email or WhatsApp when your order is received","Need it urgently? WhatsApp before you order"]},
-   {title:"Want to test a product first?",img:"golaa-buy-small-quantity.webp",alt:"Golaa banner: buy small quantity, no minimum order. Buy small quantity to try, buy by carton for businesses",
+   {title:"Want to test a product first?",img:"golaa-buy-small-quantity.webp",wide:true,alt:"Golaa banner: buy small quantity, no minimum order. Buy small quantity to try, buy by carton for businesses",
     text:"There's no minimum order, so you can buy a small quantity to try a product in your kitchen before you commit to a carton."},
    {title:"Food-safe products for food you serve",
     text:"When you're feeding customers or guests, what touches the food matters. These are the brands I use in my own recipes and hacks: PFAS-free Hagen's parchment, KoBens V101 kitchen cloths that are HACCP & GMP ready, and food-contact safe Jishins oil-absorbent paper."},
    {title:"Quick help on WhatsApp",
-    text:"Questions, a big event order or a delivery outside the usual zone? Message Golaa on WhatsApp at +6011-11 318 328. Golaa also offers secure payment and a 1-to-1 exchange, with details on the Golaa Store website."},
+    text:"Questions, a big event order or a delivery outside the usual zone? Message Golaa on WhatsApp at +6011-11 318 328. Golaa also offers a 1-to-1 exchange, with details on the Golaa Store website."},
+   {title:"Pay the way your business already does",img:"golaa-secure-checkout.webp",wide:true,alt:"Golaa Store secure checkout: FPX online banking, Mastercard, Visa, UnionPay and JCB cards, and e-wallets including Touch 'n Go, GrabPay, DuitNow, ShopeePay, Boost, Alipay and WeChat Pay",
+    text:"Checkout takes FPX online banking, credit and debit cards (Mastercard, Visa, UnionPay, JCB) and e-wallets like Touch 'n Go, GrabPay, DuitNow, ShopeePay and Boost."},
    {title:"Just cooking at home?",
     text:"If you only need a pack or two for your own kitchen, you'll also find Golaa's brands on Shopee and Lazada."}
   ],
+  toolsHeading:"What I order by the carton",
   tools:[["hagensVG7","Powder-free vinyl gloves for prep and serving."],["hagensP500","PFAS-free parchment for trays and baking."],["jishinsOil","Food-contact safe oil-absorbent paper."],["kobensV101","Colour-coded, HACCP & GMP ready kitchen cloths."]],
   links:[["Shop carton deals on Golaa Store","https://www.golaa.com.my/product"],["Delivery and pick-up details","https://www.golaa.com.my/delivery"],["6 kitchen must-haves for pro and home kitchens","/kitchen-hacks/kitchen-must-haves/"],["9 ways to use oil-absorbent paper with meat and seafood","/kitchen-hacks/jishins-meat-seafood-hacks/"]],
   tags:["GolaaStore","cartondeal","catering","smallbusiness","Malaysia"]},
@@ -229,16 +233,17 @@ const LISTED=GUIDES.filter(g=>g.listed!==false);
 const guidesOrdered=()=>[...LISTED.filter(g=>g.pinned),...LISTED.filter(g=>!g.pinned)];
 const guidePage=g=>`${g.showCover?`<img class="gpic gcover" src="${A(g.img)}" alt="${esc(g.alt)}">`:""}<div class="meta">${esc(g.label||"Kitchen Hacks")} · ${esc(g.date)} · by Mochi B.</div><h1>${esc(g.title)}</h1><p>${esc(g.intro)}</p>
 <div class="facts">${g.facts.map(f=>`<span>${esc(f)}</span>`).join("")}</div>
+${g.perks?`<ul class="perks">${g.perks.map(([i,t])=>`<li><img src="${A(i)}" alt="" width="120" height="101" loading="lazy"><span>${esc(t)}</span></li>`).join("")}</ul>`:""}
 ${g.video?videoBlock(g):""}
 ${g.items.some(it=>it.pro)?`<div class="modes" role="group" aria-label="Show tips for"><b>Show my tips for a…</b><button class="chip" data-m="pro" aria-pressed="true">Commercial kitchen</button><button class="chip" data-m="home" aria-pressed="false">Home kitchen</button></div>`:""}
 ${g.items.map((it,i)=>`<h2><span class="gnum" style="background:${gcols[i%3]}">${i+1}</span>${esc(it.title)}</h2>
 ${it.products?`<div class="meta">${esc([...new Set(it.products.map(k=>PRODUCTS[k].brand))].join(" & "))}</div>`:""}
-${it.img?`<img class="gpic" src="${A(it.img)}" alt="${esc(it.alt)}" loading="lazy">`:""}<p>${esc(it.text)}</p>
+${it.img?`<img class="gpic${it.wide?" wide":""}" src="${A(it.img)}" alt="${esc(it.alt)}" loading="lazy">`:""}<p>${esc(it.text)}</p>
 ${it.why?`<ul>${it.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>`:""}
 ${it.pro?`<div class="tip"><span class="m-pro"><strong>Mochi B.'s tip (commercial):</strong> ${esc(it.pro)}</span><span class="m-home"><strong>Mochi B.'s tip (home):</strong> ${esc(it.home)}</span></div>`:""}
 ${it.safe?`<div class="safe"><strong>Safety first:</strong> ${esc(it.safe)}</div>`:""}
 ${it.products?`<div class="used">${it.products.map(k=>toolCard(k)).join("")}</div>`:""}`).join("")}
-${g.tools?`<h2>What I used</h2><div class="used">${g.tools.map(([k,d])=>toolCard(k,d)).join("")}</div>`:""}
+${g.tools?`<h2>${esc(g.toolsHeading||"What I used")}</h2><div class="used">${g.tools.map(([k,d])=>toolCard(k,d)).join("")}</div>`:""}
 ${g.match?`<h2>Quick match: which one for which job?</h2><div class="match">${g.match.map(([j,n])=>`<div><small>${esc(j)}</small><b>${esc(n)}</b></div>`).join("")}</div>`:""}
 ${g.links?`<h2>Useful links</h2><ul>${g.links.map(([t,u])=>`<li><a href="${esc(u)}">${esc(t)}</a></li>`).join("")}</ul>`:`<p>Everything here is on <a href="https://www.golaa.com.my/product">Golaa Store</a>, with carton deals for businesses and <a href="https://www.golaa.com.my/small-quantity">smaller packs</a> for home cooks.</p>`}
 <div class="tags">${g.tags.map(t=>`<span>#${esc(t)}</span>`).join("")}</div>

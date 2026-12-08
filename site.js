@@ -82,6 +82,35 @@ const TIPS = [
 // ================================
 // ===== Edit your kitchen guides here (longer Kitchen Hacks posts) =====
 const GUIDES = [
+ {id:"golaa-store",path:"/golaa-store/",listed:false,label:"Guide",title:"Kitchen supplies by the carton for small food businesses, caterers and events",date:"8 Dec 2026",img:"golaa-same-day-delivery.webp",showCover:true,alt:"Golaa banner: same day delivery within Klang Valley for orders placed before 11 am, with Mochi B. driving a Golaa delivery truck",
+  intro:"Running a café, a catering job or a weekend event means you can't run out of gloves, parchment or cloths halfway through service. That's when I order from Golaa Store, usually just one or two cartons at a time. Full disclosure: Golaa Mochi is the home-cooking blog of Golaa Store, so yes, I'm biased. Here's exactly how it works, so you can decide for yourself.",
+  facts:["Carton deals","Same-day delivery in Klang Valley","Ready stock in PJ"],
+  items:[
+   {title:"Carton deals sized for small businesses",
+    text:"You don't need to be a big restaurant chain to buy by the carton. Most small cafés, caterers and event teams I know order one or two cartons at a time: enough for a busy week or one big event, with a better price per piece than buying small packs."},
+   {title:"Catering a job or running an event?",
+    text:"Work out what you'll go through per service, then order a carton of each essential a day or two ahead. Gloves, parchment, oil-absorbent paper and cloths are the four I never let run out.",
+    why:["Gloves for food prep and serving lines","Parchment for trays and baking","Oil-absorbent paper for fried food","Colour-coded cloths for clean-up between stations"]},
+   {title:"Same-day delivery in Klang Valley",
+    text:"Order before 11 am on a working day and it's delivered the same day within Klang Valley. Orders placed after 11 am, or on Saturdays, Sundays and public holidays, go out on the next working day. For a weekend event, order by Friday morning.",
+    why:["Order in the morning, restock by the afternoon","Delivered to your doorstep","Outside Klang Valley? WhatsApp Golaa before ordering to check delivery options"]},
+   {title:"Ready stock in Petaling Jaya",
+    text:"Everything ships from stock held in PJ, so you're not waiting weeks for an overseas shipment when an order comes in at short notice."},
+   {title:"Self pick-up in PJ for last-minute top-ups",
+    text:"Prefer to collect? Self pick-up orders are ready within 24 hours. Pick-up is Monday to Friday, 10 am to 4 pm (not on weekends or public holidays), at No. 69G, Jalan PJS 1/50, Petaling Utama Avenue, 46150 Petaling Jaya, Selangor.",
+    why:["You're notified by email or WhatsApp when your order is received","Need it urgently? WhatsApp before you order"]},
+   {title:"Want to test a product first?",img:"golaa-buy-small-quantity.webp",alt:"Golaa banner: buy small quantity, no minimum order. Buy small quantity to try, buy by carton for businesses",
+    text:"There's no minimum order, so you can buy a small quantity to try a product in your kitchen before you commit to a carton."},
+   {title:"Food-safe products for food you serve",
+    text:"When you're feeding customers or guests, what touches the food matters. These are the brands I use in my own recipes and hacks: PFAS-free Hagen's parchment, KoBens V101 kitchen cloths that are HACCP & GMP ready, and food-contact safe Jishins oil-absorbent paper."},
+   {title:"Quick help on WhatsApp",
+    text:"Questions, a big event order or a delivery outside the usual zone? Message Golaa on WhatsApp at +6011-11 318 328. Golaa also offers secure payment and a 1-to-1 exchange, with details on the Golaa Store website."},
+   {title:"Just cooking at home?",
+    text:"If you only need a pack or two for your own kitchen, you'll also find Golaa's brands on Shopee and Lazada."}
+  ],
+  tools:[["hagensVG7","Powder-free vinyl gloves for prep and serving."],["hagensP500","PFAS-free parchment for trays and baking."],["jishinsOil","Food-contact safe oil-absorbent paper."],["kobensV101","Colour-coded, HACCP & GMP ready kitchen cloths."]],
+  links:[["Shop carton deals on Golaa Store","https://www.golaa.com.my/product"],["Delivery and pick-up details","https://www.golaa.com.my/delivery"],["6 kitchen must-haves for pro and home kitchens","/kitchen-hacks/kitchen-must-haves/"],["9 ways to use oil-absorbent paper with meat and seafood","/kitchen-hacks/jishins-meat-seafood-hacks/"]],
+  tags:["GolaaStore","cartondeal","catering","smallbusiness","Malaysia"]},
  {id:"jishins-meat-seafood-hacks",title:"9 ways to use oil-absorbent paper with meat and seafood (Part 1)",date:"8 Dec 2026",img:"jishins-gourmet-paper.webp",showCover:true,alt:"A pack of Jishins Oil-Absorbent Gourmet Paper with an unrolled roll on a wooden kitchen counter",
   video:{id:"EG69yoOo5Lo",title:"Clever Kitchen Hacks with Jishins Gourmet Paper (Part 1)",uploaded:"2026-10-14T22:24:23-07:00",duration:"PT1M28S",poster:"jishins-9-ways-poster.webp",heading:"Watch all 9 hacks"},
   intro:"Oil-absorbent paper isn't just for draining fried food. I keep a roll of Jishins Gourmet Paper next to my chopping board for raw meat and seafood too. Here are 9 ways I use it, from the fridge to the freezer to the soup pot.",
@@ -155,6 +184,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const A=s=>"/"+String(s).replace(/^\//,"");
 const postUrl=p=>`/recipes/${p.id}/`;
 const hackUrl=t=>`/kitchen-hacks/${t.id}/`;
+const guideUrl=g=>g.path||hackUrl(g);
 const ICONS={
  wing:`<path d="M30 70q-10-30 20-45q30-10 40 15q8 25-20 35q-20 8-40-5z" fill="#c9692b"/><path d="M40 62q10-20 30-22" stroke="#f3b04a" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="70" y="72" width="22" height="8" rx="4" fill="#fff" transform="rotate(30 80 76)"/>`,
  tempura:`<ellipse cx="50" cy="82" rx="40" ry="8" fill="#000" opacity=".15"/><path d="M14 74l36-56 36 56z" fill="#fff"/><path d="M30 70q0-30 14-40q10 10 6 40z" fill="#f3b04a"/><path d="M48 70q4-34 18-42q8 14 0 42z" fill="#e9a23b"/><path d="M44 30l-6-12M66 28l2-12" stroke="#ff5a4e" stroke-width="4" stroke-linecap="round"/>`,
@@ -194,44 +224,46 @@ ${t.safe?`<div class="safe"><strong>Safety first:</strong> ${esc(t.safe)}</div>`
 <div class="byline">${avatar}<div><strong>Mochi B.</strong><br>Got your own kitchen hack? Share it with me on <a href="https://www.facebook.com/profile.php?id=61590637085526">Facebook</a>.</div></div>
 <p><a href="/kitchen-hacks/">← All kitchen hacks</a></p>`};
 const gcols=["#ff5a4e","#2f5be0","#2f8a3a"];
-const featCard=g=>`<a class="feat${g.pinned?" pinned":""}" href="${hackUrl(g)}"><img src="${A(g.img)}" alt="${esc(g.alt)}" loading="lazy"><div>${g.pinned?`<span class="pin"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M14 2l8 8-3 1-4 4 1 5-2 2-5-5-5 5-1-1 5-5-5-5 2-2 5 1 4-4z"/></svg>Pinned</span>`:""}<small>Kitchen guide · ${esc(g.date)}</small><h3>${esc(g.title)}</h3><p>${esc(g.intro.split(". ")[0])}.</p></div></a>`;
-const guidesOrdered=()=>[...GUIDES.filter(g=>g.pinned),...GUIDES.filter(g=>!g.pinned)];
-const guidePage=g=>`${g.showCover?`<img class="gpic gcover" src="${A(g.img)}" alt="${esc(g.alt)}">`:""}<div class="meta">Kitchen Hacks · ${esc(g.date)} · by Mochi B.</div><h1>${esc(g.title)}</h1><p>${esc(g.intro)}</p>
+const featCard=g=>`<a class="feat${g.pinned?" pinned":""}" href="${guideUrl(g)}"><img src="${A(g.img)}" alt="${esc(g.alt)}" loading="lazy"><div>${g.pinned?`<span class="pin"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M14 2l8 8-3 1-4 4 1 5-2 2-5-5-5 5-1-1 5-5-5-5 2-2 5 1 4-4z"/></svg>Pinned</span>`:""}<small>Kitchen guide · ${esc(g.date)}</small><h3>${esc(g.title)}</h3><p>${esc(g.intro.split(". ")[0])}.</p></div></a>`;
+const LISTED=GUIDES.filter(g=>g.listed!==false);
+const guidesOrdered=()=>[...LISTED.filter(g=>g.pinned),...LISTED.filter(g=>!g.pinned)];
+const guidePage=g=>`${g.showCover?`<img class="gpic gcover" src="${A(g.img)}" alt="${esc(g.alt)}">`:""}<div class="meta">${esc(g.label||"Kitchen Hacks")} · ${esc(g.date)} · by Mochi B.</div><h1>${esc(g.title)}</h1><p>${esc(g.intro)}</p>
 <div class="facts">${g.facts.map(f=>`<span>${esc(f)}</span>`).join("")}</div>
 ${g.video?videoBlock(g):""}
 ${g.items.some(it=>it.pro)?`<div class="modes" role="group" aria-label="Show tips for"><b>Show my tips for a…</b><button class="chip" data-m="pro" aria-pressed="true">Commercial kitchen</button><button class="chip" data-m="home" aria-pressed="false">Home kitchen</button></div>`:""}
 ${g.items.map((it,i)=>`<h2><span class="gnum" style="background:${gcols[i%3]}">${i+1}</span>${esc(it.title)}</h2>
 ${it.products?`<div class="meta">${esc([...new Set(it.products.map(k=>PRODUCTS[k].brand))].join(" & "))}</div>`:""}
-<img class="gpic" src="${A(it.img)}" alt="${esc(it.alt)}" loading="lazy"><p>${esc(it.text)}</p>
+${it.img?`<img class="gpic" src="${A(it.img)}" alt="${esc(it.alt)}" loading="lazy">`:""}<p>${esc(it.text)}</p>
 ${it.why?`<ul>${it.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>`:""}
 ${it.pro?`<div class="tip"><span class="m-pro"><strong>Mochi B.'s tip (commercial):</strong> ${esc(it.pro)}</span><span class="m-home"><strong>Mochi B.'s tip (home):</strong> ${esc(it.home)}</span></div>`:""}
 ${it.safe?`<div class="safe"><strong>Safety first:</strong> ${esc(it.safe)}</div>`:""}
 ${it.products?`<div class="used">${it.products.map(k=>toolCard(k)).join("")}</div>`:""}`).join("")}
 ${g.tools?`<h2>What I used</h2><div class="used">${g.tools.map(([k,d])=>toolCard(k,d)).join("")}</div>`:""}
 ${g.match?`<h2>Quick match: which one for which job?</h2><div class="match">${g.match.map(([j,n])=>`<div><small>${esc(j)}</small><b>${esc(n)}</b></div>`).join("")}</div>`:""}
-<p>Everything here is on <a href="https://www.golaa.com.my/product">Golaa Store</a>, with carton deals for businesses and <a href="https://www.golaa.com.my/small-quantity">smaller packs</a> for home cooks.</p>
+${g.links?`<h2>Useful links</h2><ul>${g.links.map(([t,u])=>`<li><a href="${esc(u)}">${esc(t)}</a></li>`).join("")}</ul>`:`<p>Everything here is on <a href="https://www.golaa.com.my/product">Golaa Store</a>, with carton deals for businesses and <a href="https://www.golaa.com.my/small-quantity">smaller packs</a> for home cooks.</p>`}
 <div class="tags">${g.tags.map(t=>`<span>#${esc(t)}</span>`).join("")}</div>
 <div class="byline">${avatar}<div><strong>Mochi B.</strong><br>Home cook and baker sharing easy recipes from Malaysia. <a href="/about/">More about me</a></div></div>
-<p><a href="/kitchen-hacks/">← All kitchen hacks</a></p>`;
+<p>${g.path?`<a href="/">← Back to home</a>`:`<a href="/kitchen-hacks/">← All kitchen hacks</a>`}</p>`;
 const VIEWS={"":"home","recipes":"recipes","kitchen-hacks":"hacks","about":"about","contact":"contact"};
 const route=path=>{
  const parts=String(path||"/").split(/[?#]/)[0].split("/").filter(Boolean);
  const r={view:VIEWS[parts[0]||""]||null,nav:null,post:null,tip:null,guide:null};
  if(parts[0]==="recipes"&&parts[1]){r.post=POSTS.find(p=>p.id===parts[1])||null;r.view=r.post?"post":null;}
  if(parts[0]==="kitchen-hacks"&&parts[1]){r.tip=TIPS.find(t=>t.id===parts[1])||null;r.guide=GUIDES.find(g=>g.id===parts[1])||null;r.view=(r.tip||r.guide)?"post":null;}
+ if(parts[0]&&!VIEWS.hasOwnProperty(parts[0])&&!parts[1]){r.guide=GUIDES.find(g=>g.path===`/${parts[0]}/`)||null;r.view=r.guide?"post":null;}
  if(parts.length>2)r.view=null;
- r.nav=r.post?"recipes":(r.tip||r.guide)?"hacks":r.view;
+ r.nav=r.post?"recipes":(r.guide&&r.guide.path)?null:(r.tip||r.guide)?"hacks":r.view;
  return r;};
 // Fills each container for a route: [container id, html]
 const fills=r=>{
- if(r.view==="home")return [["home-posts",POSTS.slice(0,3).map(card).join("")],["home-cats",catLinks()],["home-feat",(GUIDES.some(g=>g.pinned)?GUIDES.filter(g=>g.pinned):GUIDES.slice(0,1)).map(featCard).join("")],["home-tips",TIPS.slice(0,3).map(tipCard).join("")]];
+ if(r.view==="home")return [["home-posts",POSTS.slice(0,3).map(card).join("")],["home-cats",catLinks()],["home-feat",(LISTED.some(g=>g.pinned)?LISTED.filter(g=>g.pinned):LISTED.slice(0,1)).map(featCard).join("")],["home-tips",TIPS.slice(0,3).map(tipCard).join("")]];
  if(r.view==="recipes")return [["filters",catChips("All")],["all-posts",POSTS.map(card).join("")]];
  if(r.view==="hacks")return [["feat-guides",guidesOrdered().map(featCard).join("")],["tip-filters",brandChips("All")],["all-tips",tipCards("All")]];
  if(r.post)return [["article",article(r.post)]];
  if(r.tip)return [["article",tipPage(r.tip)]];
  if(r.guide)return [["article",guidePage(r.guide)]];
  return [];};
-G.MB={SITE,PRODUCTS,POSTS,TIPS,GUIDES,esc,A,postUrl,hackUrl,route,fills};
+G.MB={SITE,PRODUCTS,POSTS,TIPS,GUIDES,esc,A,postUrl,hackUrl,guideUrl,route,fills};
 
 if(typeof document==="undefined")return;
 const $=s=>document.querySelector(s);

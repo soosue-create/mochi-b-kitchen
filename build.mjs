@@ -11,7 +11,7 @@ ctx.globalThis = ctx;
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(root, "site.js"), "utf8"), ctx);
 const MB = ctx.MB;
-const { SITE, POSTS, TIPS, GUIDES, PRODUCTS, esc, A, postUrl, hackUrl, route, fills } = MB;
+const { SITE, POSTS, TIPS, GUIDES, PRODUCTS, esc, A, postUrl, hackUrl, guideUrl, route, fills } = MB;
 const template = fs.readFileSync(path.join(root, "template.html"), "utf8");
 const year = new Date().getFullYear();
 // Brand keywords on every page (also written into visible text, titles and descriptions, which is what Google actually reads)
@@ -69,12 +69,12 @@ for (const t of TIPS) {
   });
 }
 for (const g of GUIDES) {
-  add(hackUrl(g), {
+  add(guideUrl(g), {
     title: `${g.title} | Mochi B.`, desc: clip(g.intro), image: A(g.img), type: "article", date: iso(g.date), kw: [g.title, ...new Set([...g.items.flatMap(it => (it.products || []).map(k => `${PRODUCTS[k].brand} ${PRODUCTS[k].name}`)), ...(g.tools || []).map(([k]) => `${PRODUCTS[k].brand} ${PRODUCTS[k].name}`)])],
     ld: {
       "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.intro,
       image: g.items.map(it => SITE + A(it.img)), author, publisher, datePublished: iso(g.date),
-      mainEntityOfPage: SITE + hackUrl(g),
+      mainEntityOfPage: SITE + guideUrl(g),
       ...(g.video ? { video: { "@type": "VideoObject", name: g.video.title, description: g.intro, thumbnailUrl: [SITE + A(g.video.poster || g.img), `https://i.ytimg.com/vi/${g.video.id}/maxresdefault.jpg`], uploadDate: g.video.uploaded, duration: g.video.duration, embedUrl: `https://www.youtube.com/embed/${g.video.id}`, url: `https://www.youtube.com/shorts/${g.video.id}` } } : {}),
     },
   });
@@ -94,7 +94,7 @@ const render = (pg, { noindex = false } = {}) => {
     .replace("{{JSONLD}}", pg.ld ? `<script type="application/ld+json">${JSON.stringify(pg.ld).replace(/</g, "\\u003c")}</script>` : "")
     .replace("{{YEAR}}", String(year))
     .replace(`<section class="view" id="v-${view}">`, `<section class="view on" id="v-${view}">`)
-    .replace(`data-k="${r.nav}">`, `data-k="${r.nav}" aria-current="page">`)
+    .replace(r.nav ? `data-k="${r.nav}">` : "\u0000", `data-k="${r.nav}" aria-current="page">`)
     .replace('<article id="article">', '<article id="article" data-mode="pro">');
   for (const [id, inner] of fills(r)) {
     const tag = id === "article" ? `<article id="article" data-mode="pro"></article>` : null;

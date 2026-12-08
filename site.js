@@ -109,7 +109,7 @@ const GUIDES = [
   ],
   tools:[["jishinsOil","Food-contact safe oil-absorbent paper. 80 sheets per pack of 2 rolls."]],
   tags:["kitchenhacks","Jishins","oilabsorbentpaper","foodprep","seafood"]},
- {id:"kitchen-must-haves",title:"6 kitchen must-haves for pro and home kitchens",date:"8 Dec 2026",img:"guide-parchment.webp",alt:"Hagen's parchment paper range",
+ {id:"kitchen-must-haves",pinned:true,title:"6 kitchen must-haves for pro and home kitchens",date:"8 Dec 2026",img:"guide-parchment.webp",alt:"Hagen's parchment paper range",
   intro:"Café, cloud kitchen, food truck or just dinner for the family, every good kitchen has the same secret: the small essentials are always within reach. These are the six I keep stocked, and they work just as hard on a restaurant line as on my home counter.",
   facts:["6 must-haves","Pro & home tips","5 min read"],
   items:[
@@ -194,7 +194,8 @@ ${t.safe?`<div class="safe"><strong>Safety first:</strong> ${esc(t.safe)}</div>`
 <div class="byline">${avatar}<div><strong>Mochi B.</strong><br>Got your own kitchen hack? Share it with me on <a href="https://www.facebook.com/profile.php?id=61590637085526">Facebook</a>.</div></div>
 <p><a href="/kitchen-hacks/">← All kitchen hacks</a></p>`};
 const gcols=["#ff5a4e","#2f5be0","#2f8a3a"];
-const featCard=g=>`<a class="feat" href="${hackUrl(g)}"><img src="${A(g.img)}" alt="${esc(g.alt)}" loading="lazy"><div><small>Kitchen guide · ${esc(g.date)}</small><h3>${esc(g.title)}</h3><p>${esc(g.intro.split(". ")[0])}.</p></div></a>`;
+const featCard=g=>`<a class="feat${g.pinned?" pinned":""}" href="${hackUrl(g)}"><img src="${A(g.img)}" alt="${esc(g.alt)}" loading="lazy"><div>${g.pinned?`<span class="pin"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M14 2l8 8-3 1-4 4 1 5-2 2-5-5-5 5-1-1 5-5-5-5 2-2 5 1 4-4z"/></svg>Pinned</span>`:""}<small>Kitchen guide · ${esc(g.date)}</small><h3>${esc(g.title)}</h3><p>${esc(g.intro.split(". ")[0])}.</p></div></a>`;
+const guidesOrdered=()=>[...GUIDES.filter(g=>g.pinned),...GUIDES.filter(g=>!g.pinned)];
 const guidePage=g=>`${g.showCover?`<img class="gpic gcover" src="${A(g.img)}" alt="${esc(g.alt)}">`:""}<div class="meta">Kitchen Hacks · ${esc(g.date)} · by Mochi B.</div><h1>${esc(g.title)}</h1><p>${esc(g.intro)}</p>
 <div class="facts">${g.facts.map(f=>`<span>${esc(f)}</span>`).join("")}</div>
 ${g.video?videoBlock(g):""}
@@ -223,9 +224,9 @@ const route=path=>{
  return r;};
 // Fills each container for a route: [container id, html]
 const fills=r=>{
- if(r.view==="home")return [["home-posts",POSTS.slice(0,3).map(card).join("")],["home-cats",catLinks()],["home-feat",GUIDES.slice(0,1).map(featCard).join("")],["home-tips",TIPS.slice(0,3).map(tipCard).join("")]];
+ if(r.view==="home")return [["home-posts",POSTS.slice(0,3).map(card).join("")],["home-cats",catLinks()],["home-feat",(GUIDES.some(g=>g.pinned)?GUIDES.filter(g=>g.pinned):GUIDES.slice(0,1)).map(featCard).join("")],["home-tips",TIPS.slice(0,3).map(tipCard).join("")]];
  if(r.view==="recipes")return [["filters",catChips("All")],["all-posts",POSTS.map(card).join("")]];
- if(r.view==="hacks")return [["feat-guides",GUIDES.map(featCard).join("")],["tip-filters",brandChips("All")],["all-tips",tipCards("All")]];
+ if(r.view==="hacks")return [["feat-guides",guidesOrdered().map(featCard).join("")],["tip-filters",brandChips("All")],["all-tips",tipCards("All")]];
  if(r.post)return [["article",article(r.post)]];
  if(r.tip)return [["article",tipPage(r.tip)]];
  if(r.guide)return [["article",guidePage(r.guide)]];

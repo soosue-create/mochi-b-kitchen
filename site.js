@@ -82,7 +82,7 @@ const TIPS = [
 // ================================
 // ===== Edit your kitchen guides here (longer Kitchen Hacks posts) =====
 const GUIDES = [
- {id:"jishins-meat-seafood-hacks",title:"9 ways to use oil-absorbent paper with meat and seafood",date:"8 Dec 2026",img:"jishins-9-ways.webp",alt:"Jishins Oil-Absorbent Gourmet Paper with the title 9 ways with meat and seafood",
+ {id:"jishins-meat-seafood-hacks",title:"9 ways to use oil-absorbent paper with meat and seafood (Part 1)",date:"8 Dec 2026",img:"jishins-gourmet-paper.webp",showCover:true,alt:"A pack of Jishins Oil-Absorbent Gourmet Paper with an unrolled roll on a wooden kitchen counter",
   video:{id:"EG69yoOo5Lo",title:"Clever Kitchen Hacks with Jishins Gourmet Paper (Part 1)",uploaded:"2026-10-14T22:24:23-07:00",duration:"PT1M28S",poster:"jishins-9-ways-poster.webp",heading:"Watch all 9 hacks"},
   intro:"Oil-absorbent paper isn't just for draining fried food. I keep a roll of Jishins Gourmet Paper next to my chopping board for raw meat and seafood too. Here are 9 ways I use it, from the fridge to the freezer to the soup pot.",
   facts:["9 hacks","Meat & seafood","2 min read"],
@@ -195,7 +195,7 @@ ${t.safe?`<div class="safe"><strong>Safety first:</strong> ${esc(t.safe)}</div>`
 <p><a href="/kitchen-hacks/">← All kitchen hacks</a></p>`};
 const gcols=["#ff5a4e","#2f5be0","#2f8a3a"];
 const featCard=g=>`<a class="feat" href="${hackUrl(g)}"><img src="${A(g.img)}" alt="${esc(g.alt)}" loading="lazy"><div><small>Kitchen guide · ${esc(g.date)}</small><h3>${esc(g.title)}</h3><p>${esc(g.intro.split(". ")[0])}.</p></div></a>`;
-const guidePage=g=>`<div class="meta">Kitchen Hacks · ${esc(g.date)} · by Mochi B.</div><h1>${esc(g.title)}</h1><p>${esc(g.intro)}</p>
+const guidePage=g=>`${g.showCover?`<img class="gpic gcover" src="${A(g.img)}" alt="${esc(g.alt)}">`:""}<div class="meta">Kitchen Hacks · ${esc(g.date)} · by Mochi B.</div><h1>${esc(g.title)}</h1><p>${esc(g.intro)}</p>
 <div class="facts">${g.facts.map(f=>`<span>${esc(f)}</span>`).join("")}</div>
 ${g.video?videoBlock(g):""}
 ${g.items.some(it=>it.pro)?`<div class="modes" role="group" aria-label="Show tips for"><b>Show my tips for a…</b><button class="chip" data-m="pro" aria-pressed="true">Commercial kitchen</button><button class="chip" data-m="home" aria-pressed="false">Home kitchen</button></div>`:""}

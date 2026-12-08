@@ -85,7 +85,7 @@ const GUIDES = [
  {id:"golaa-store",path:"/golaa-store/",listed:false,label:"Guide",title:"Kitchen supplies by the carton for small food businesses, caterers and events",date:"8 Dec 2026",img:"golaa-same-day-delivery.webp",showCover:true,alt:"Golaa banner: same day delivery within Klang Valley for orders placed before 11 am, with Mochi B. driving a Golaa delivery truck",
   intro:"Running a café, a catering job or a weekend event means you can't run out of gloves, parchment or cloths halfway through service. That's when I order from Golaa Store, usually just one or two cartons at a time. Full disclosure: Golaa Mochi is the home-cooking blog of Golaa Store, so yes, I'm biased. Here's exactly how it works, so you can decide for yourself.",
   facts:["Carton deals","Same-day delivery in Klang Valley","Ready stock in PJ"],
-  perks:[["icon-delivery.webp","Same-day delivery in Klang Valley"],["icon-carton.webp","Buy by carton or small quantity"],["icon-pickup.webp","Self pick-up in PJ"],["icon-certified.webp","Quality & food safety"],["icon-exchange.webp","1-to-1 exchange"],["icon-whatsapp.webp","WhatsApp support"],["icon-secure-payment.webp","Secure payment"]],
+  perks:[["icon-delivery.webp","Same-day delivery"],["icon-carton.webp","Carton or small"],["icon-pickup.webp","Self pick-up"],["icon-certified.webp","Food safety"],["icon-exchange.webp","1-to-1 exchange"],["icon-whatsapp.webp","WhatsApp support"],["icon-secure-payment.webp","Secure payment"]],
   items:[
    {title:"Carton deals sized for small businesses",
     text:"You don't need to be a big restaurant chain to buy by the carton. Most small cafés, caterers and event teams I know order one or two cartons at a time: enough for a busy week or one big event, with a better price per piece than buying small packs."},
@@ -233,7 +233,7 @@ const LISTED=GUIDES.filter(g=>g.listed!==false);
 const guidesOrdered=()=>[...LISTED.filter(g=>g.pinned),...LISTED.filter(g=>!g.pinned)];
 const guidePage=g=>`${g.showCover?`<img class="gpic gcover" src="${A(g.img)}" alt="${esc(g.alt)}">`:""}<div class="meta">${esc(g.label||"Kitchen Hacks")} · ${esc(g.date)} · by Mochi B.</div><h1>${esc(g.title)}</h1><p>${esc(g.intro)}</p>
 <div class="facts">${g.facts.map(f=>`<span>${esc(f)}</span>`).join("")}</div>
-${g.perks?`<ul class="perks">${g.perks.map(([i,t])=>`<li><img src="${A(i)}" alt="" width="120" height="101" loading="lazy"><span>${esc(t)}</span></li>`).join("")}</ul>`:""}
+${g.perks?`<ul class="perks">${g.perks.map(([i,t])=>`<li><img src="${A(i)}" alt="" width="52" height="44" loading="lazy"><span>${esc(t)}</span></li>`).join("")}</ul>`:""}
 ${g.video?videoBlock(g):""}
 ${g.items.some(it=>it.pro)?`<div class="modes" role="group" aria-label="Show tips for"><b>Show my tips for a…</b><button class="chip" data-m="pro" aria-pressed="true">Commercial kitchen</button><button class="chip" data-m="home" aria-pressed="false">Home kitchen</button></div>`:""}
 ${g.items.map((it,i)=>`<h2><span class="gnum" style="background:${gcols[i%3]}">${i+1}</span>${esc(it.title)}</h2>

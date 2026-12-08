@@ -92,7 +92,7 @@ header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
 .posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
 .post{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
 .cv{display:grid;place-items:center}.cv svg{width:38%;height:auto}.post .cv{height:150px}
-.cv.ph{overflow:hidden;background:var(--tint)}.cv.ph img{width:100%;height:100%;object-fit:cover;display:block}.post .cv.ph{height:auto;aspect-ratio:3/2}article>.cv.ph{height:auto}article>.cv.ph img{height:auto}
+.cv.ph{overflow:hidden;background:var(--tint)}.cv.ph img{width:100%;height:100%;object-fit:cover;display:block}.post .cv.ph{height:auto;aspect-ratio:3/2;position:relative}.post .cv.ph img{position:absolute;inset:0}article>.cv.ph{height:auto}article>.cv.ph img{height:auto}
 .post .in{padding:18px 20px 22px}.post small{color:var(--soft);font-weight:700}.post p{margin:0;color:var(--soft)}
 .post:hover h3{text-decoration:underline}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 22px}
@@ -124,6 +124,7 @@ ol.steps{padding-left:1.2em}ol.steps li{margin-bottom:14px}ol.steps b{display:bl
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.tags span{font-size:14px;color:var(--blue);font-weight:800}
 .byline{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:30px}
 .byline svg{width:54px;height:54px;flex:none}
+.yt{position:relative;max-width:340px;aspect-ratio:9/16;margin:16px auto 8px;border-radius:22px;overflow:hidden;background:#000}.yt-play{all:unset;cursor:pointer;display:block;width:100%;height:100%;position:relative}.yt-play img{width:100%;height:100%;object-fit:cover;display:block}.yt-btn{position:absolute;inset:0;display:grid;place-items:center}.yt-play:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}.yt iframe{width:100%;height:100%;border:0;display:block}.ytlink{text-align:center;margin:0 0 8px;font-size:15px}
 </style>
 <div class="band"><article id="article"></article></div>
 </section>

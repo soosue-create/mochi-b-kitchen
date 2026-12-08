@@ -20,7 +20,7 @@ const KEYWORDS = ["Golaa", "Golaa Store", "Hagen's", "KoBens", "Jishins", "BlueS
 const MONTHS = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
 const iso = d => { const [day, mon, yr] = d.split(" "); return `${yr}-${String(MONTHS[mon]).padStart(2, "0")}-${String(day).padStart(2, "0")}`; };
 const clip = (s, n = 155) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n - 1)) + "…");
-const mins = (facts, words) => { for (const f of facts) { const m = f.match(new RegExp(`^(${words}) (\\d+) min`, "i")); if (m) return `PT${m[2]}M`; } };
+const mins = (facts, words) => { for (const f of facts) { const m = f.match(new RegExp(`^(${words}) (?:\\d+ to )?(\\d+) min`, "i")); if (m) return `PT${m[2]}M`; } };
 const author = { "@type": "Person", name: "Mochi B.", alternateName: ["Golaa Mochi", "Mochi Monster"], url: SITE + "/about/" };
 const publisher = { "@type": "Organization", name: "Mochi B. Kitchen", logo: { "@type": "ImageObject", url: SITE + "/mons-bee-face.webp" } };
 
@@ -50,6 +50,7 @@ for (const p of POSTS) {
       ...(mins(p.facts, "Prep") ? { prepTime: mins(p.facts, "Prep") } : {}),
       ...(mins(p.facts, "Cook|Bake") ? { cookTime: mins(p.facts, "Cook|Bake") } : {}),
       recipeIngredient: p.ingredients,
+      ...(p.video ? { video: { "@type": "VideoObject", name: p.video.title, description: p.intro, thumbnailUrl: [SITE + A(p.video.poster || p.img), `https://i.ytimg.com/vi/${p.video.id}/maxresdefault.jpg`], uploadDate: p.video.uploaded, duration: p.video.duration, embedUrl: `https://www.youtube.com/embed/${p.video.id}`, url: `https://www.youtube.com/shorts/${p.video.id}` } } : {}),
       recipeInstructions: p.steps.map(([name, text]) => ({ "@type": "HowToStep", name, text })),
     },
   });

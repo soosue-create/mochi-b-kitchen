@@ -23,6 +23,15 @@ const PRODUCTS = {
  blueskyHDPE:{brand:"BlueSky",name:"Disposable HDPE Plastic Gloves",url:P+"bluesky-hdpe-gloves"}
 };
 const POSTS = [
+ {id:"gingerbread-men",title:"Christmas gingerbread men that lift right off the tray",date:"8 Dec 2026",cat:"Baking",col:"#b5651d",icon:"cake",img:"gingerbread-men.webp",imgPos:"50% 80%",alt:"Gingerbread men decorated with royal icing and red fondant bows in a red Christmas gift box, next to a gingerbread man in a Santa hat",
+  video:{id:"OBEWrQ80h0U",title:"Christmas Gingerbread Men Recipe | Hagen's P500 Parchment Paper",uploaded:"2026-12-03T22:02:52-08:00",duration:"PT1M9S"},
+  intro:"Bake, gift and share the joy this Christmas! These cute gingerbread men are rolled between two sheets of parchment, baked with no greasing and lifted straight off the tray. Then I decorate them on the same sheet, so cleanup is easy.",
+  facts:["Oven 175°C","Bake 8 to 10 min"],
+  ingredients:["125 g unsalted butter","100 g brown sugar","60 g honey","1 egg","350 g plain flour","2 tsp ground ginger","1 tsp cinnamon","¼ tsp each nutmeg and cloves","½ tsp baking soda","¼ tsp salt","Royal icing: 150 g icing sugar, 30 g pasteurised egg white, ½ tsp lemon juice","Decoration: red fondant"],
+  steps:[["Make the dough","Beat the butter, brown sugar and honey until creamy, then beat in the egg."],["Add the dry ingredients","Sift in the flour, ginger, cinnamon, nutmeg, cloves, baking soda and salt, and mix into a soft dough."],["Roll between parchment","Roll the dough between two sheets of Hagen's P500 Parchment Paper. Nothing sticks to the rolling pin and there's no flour mess. If the dough feels soft, chill the rolled sheet until firm."],["Cut and bake","Heat the oven to 175°C. Cut out gingerbread men and lay them on a tray lined with Hagen's P500, no greasing needed. Bake 8 to 10 minutes."],["Lift off and cool","Let the cookies cool for a few minutes, then lift them right off the parchment."],["Decorate","Mix the icing sugar, pasteurised egg white and lemon juice into a thick royal icing. Pipe faces and buttons and add little red fondant bows. Decorate on the same parchment sheet for easy cleanup."]],
+  tip:"Pack the decorated cookies in a gift box lined with parchment. They make the cutest Christmas gifts for friends and family.",
+  tools:[["hagensP500","Roll, bake and decorate on it. No greasing, and the cookies lift right off."]],
+  tags:["gingerbread","christmasbaking","christmascookies","Hagens","parchmentpaper"]},
  {id:"prawn-tempura",title:"Crispy prawn tempura at home, light and not oily",date:"7 Dec 2026",cat:"Japanese",col:"#ff5a4e",icon:"tempura",img:"prawn-tempura.webp",alt:"Golden prawn tempura and vegetable tempura on paper in a bamboo basket, with dipping sauce and grated radish",
   intro:"Restaurant-style prawn tempura with a thin, crackly batter. The two tricks are ice-cold batter and draining the prawns on oil-absorbent paper, so they stay crisp instead of soggy. Serve them on a tempura liner and it feels like a proper Japanese set.",
   facts:["Serves 3 to 4","Prep 20 min","Cook 15 min"],
@@ -125,17 +134,20 @@ const ICONS={
  burger:`<ellipse cx="50" cy="84" rx="40" ry="7" fill="#000" opacity=".15"/><path d="M14 46q0-26 36-26t36 26z" fill="#f3b04a"/><rect x="12" y="48" width="76" height="8" rx="4" fill="#6bbf59"/><rect x="14" y="56" width="72" height="12" rx="6" fill="#7a3e1d"/><path d="M14 70h72q0 10-36 10t-36-10z" fill="#f3b04a"/>`,
  jar:`<rect x="22" y="20" width="56" height="70" rx="12" fill="#fff"/><rect x="26" y="12" width="48" height="12" rx="5" fill="#ffc93c"/><rect x="26" y="50" width="48" height="36" rx="8" fill="#f4e3c3"/><circle cx="40" cy="48" r="6" fill="#ff5a4e"/><circle cx="58" cy="46" r="5" fill="#ffc93c"/>`,
  cake:`<ellipse cx="50" cy="84" rx="40" ry="8" fill="#000" opacity=".15"/><path d="M14 46h72v34q-36 10-72 0z" fill="#9ed36a"/><ellipse cx="50" cy="46" rx="36" ry="10" fill="#c7ec9a"/><path d="M50 18q6 10 0 18q-6-8 0-18z" fill="#ffc93c"/>`};
-const cover=p=>p.img?`<div class="cv ph"><img src="${A(p.img)}" alt="${esc(p.alt||p.title)}" loading="lazy"></div>`:`<div class="cv" style="background:linear-gradient(135deg,${p.col},${p.col}aa)"><svg viewBox="0 0 100 100" aria-hidden="true">${ICONS[p.icon]||""}</svg></div>`;
-const card=p=>`<a class="post" href="${postUrl(p)}">${cover(p)}<div class="in"><small>${esc(p.cat)} · ${esc(p.date)}</small><h3>${esc(p.title)}</h3><p>${esc(p.intro.split(". ")[0])}.</p></div></a>`;
+const cover=p=>p.img?`<div class="cv ph"><img src="${A(p.img)}" alt="${esc(p.alt||p.title)}" loading="lazy"${p.imgPos?` style="object-position:${esc(p.imgPos)}"`:""}></div>`:`<div class="cv" style="background:linear-gradient(135deg,${p.col},${p.col}aa)"><svg viewBox="0 0 100 100" aria-hidden="true">${ICONS[p.icon]||""}</svg></div>`;
+const first=t=>{const f=t.split(/(?<=[.!?])\s/)[0];return /[.!?]$/.test(f)?f:f+"."};
+const card=p=>`<a class="post" href="${postUrl(p)}">${cover(p)}<div class="in"><small>${esc(p.cat)} · ${esc(p.date)}</small><h3>${esc(p.title)}</h3><p>${esc(first(p.intro))}</p></div></a>`;
 const cats=["All",...new Set(POSTS.map(p=>p.cat))];
 const catLinks=()=>cats.slice(1).map(c=>`<a class="cat" href="/recipes/?cat=${encodeURIComponent(c)}">${esc(c)}</a>`).join("");
 const catChips=cur=>cats.map(c=>`<button class="chip" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
 const listPosts=(cur,q)=>POSTS.filter(p=>(cur==="All"||p.cat===cur)&&(!q||(p.title+p.intro+p.tags.join(" ")).toLowerCase().includes(q)));
 const avatar=`<img src="/mons-bee-face.webp" alt="Mochi B." width="54" height="54" style="border-radius:50%;flex:none;background:#fff">`;
 const toolCard=(k,d)=>{const x=PRODUCTS[k];return `<div class="tool"><small style="color:var(--blue);font-weight:800">${esc(x.brand)}</small><b>${esc(x.name)}</b>${d?`<span>${esc(d)}</span>`:""}<a class="btn" href="${x.url}">Buy now</a></div>`};
+const videoBlock=p=>{const v=p.video;return `<h2>Watch me make it</h2><div class="yt" data-yt="${esc(v.id)}" data-title="${esc(v.title)}"><button class="yt-play" type="button" aria-label="Play video: ${esc(v.title)}"><img src="${A(v.poster||p.img)}" alt="" loading="lazy"><span class="yt-btn" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 12.9.1 24 .1 24s0 11.1 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35.1 67.9 24 67.9 24s0-11.1-1.4-16.3z" fill="#ff0000"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></span></button></div><p class="ytlink"><a href="https://www.youtube.com/shorts/${esc(v.id)}">Watch on YouTube</a></p>`};
 const article=p=>`${cover(p)}<div class="meta">${esc(p.cat)} · ${esc(p.date)} · by Mochi B.</div><h1>${esc(p.title)}</h1><p>${esc(p.intro)}</p>
 <div class="facts">${p.facts.map(f=>`<span>${esc(f)}</span>`).join("")}</div>
 <h2>Ingredients</h2><ul>${p.ingredients.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>
+${p.video?videoBlock(p):""}
 <h2>Method</h2><ol class="steps">${p.steps.map(([h,t])=>`<li><b>${esc(h)}</b>${esc(t)}</li>`).join("")}</ol>
 <div class="tip"><strong>Mochi B.'s tip:</strong> ${esc(p.tip)}</div>
 <h2>What I used</h2><div class="used">${p.tools.map(([k,d])=>toolCard(k,d)).join("")}</div>
@@ -214,6 +226,7 @@ if(v==="hacks"){
  $("#tip-filters").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){tcur=b.dataset.b;drawTips();}});
 }
 if(r.guide){$("#article").addEventListener("click",e=>{const b=e.target.closest(".modes .chip");if(!b)return;$("#article").dataset.mode=b.dataset.m;b.parentNode.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));});}
+document.addEventListener("click",e=>{const b=e.target.closest(".yt-play");if(!b)return;const box=b.parentNode;const f=document.createElement("iframe");f.src=`https://www.youtube-nocookie.com/embed/${encodeURIComponent(box.dataset.yt)}?autoplay=1&playsinline=1&rel=0`;f.title=box.dataset.title||"YouTube video";f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;box.replaceChildren(f);});
 const cf=$("#cf");
 if(cf)cf.addEventListener("submit",async e=>{e.preventDefault();const t=`Hi Mochi B., I'm ${$("#cf-name").value}. ${$("#cf-msg").value}`;
  try{await navigator.clipboard.writeText(t);$("#cf-out").textContent="Copied! Paste it into a Facebook message to Mochi B.";}catch(err){$("#cf-out").textContent="Couldn't copy automatically. Select your message and copy it yourself.";}});

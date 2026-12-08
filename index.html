@@ -289,7 +289,7 @@ const TIPS = [
 // ================================
 // ===== Edit your kitchen guides here (longer Kitchen Hacks posts) =====
 const GUIDES = [
- {id:"kitchen-must-haves",title:"6 kitchen must-haves for pro and home kitchens",date:"8 Dec 2026",img:"guide-dessert.webp",alt:"Dessert table with strawberry cake, eclairs, tarts and macarons",
+ {id:"kitchen-must-haves",title:"6 kitchen must-haves for pro and home kitchens",date:"8 Dec 2026",img:"guide-parchment.webp",alt:"Hagen's parchment paper range",
   intro:"Café, cloud kitchen, food truck or just dinner for the family, every good kitchen has the same secret: the small essentials are always within reach. These are the six I keep stocked, and they work just as hard on a restaurant line as on my home counter.",
   facts:["6 must-haves","Pro & home tips","5 min read"],
   items:[
@@ -386,7 +386,7 @@ const featCard=g=>`<a class="feat" href="#${g.id}"><img src="${g.img}" alt="${es
 $("#feat-guides").innerHTML=GUIDES.map(featCard).join("");
 $("#home-feat").innerHTML=GUIDES.slice(0,1).map(featCard).join("");
 const toolCard=k=>{const x=PRODUCTS[k];return `<div class="tool"><small style="color:var(--blue);font-weight:800">${esc(x.brand)}</small><b>${esc(x.name)}</b><a class="btn" href="${x.url}">Buy now</a></div>`};
-const guidePage=g=>`<img class="gpic" src="${g.img}" alt="${esc(g.alt)}"><div class="meta">Kitchen Hacks · ${esc(g.date)} · by Mochi B.</div><h1>${esc(g.title)}</h1><p>${esc(g.intro)}</p>
+const guidePage=g=>`<div class="meta">Kitchen Hacks · ${esc(g.date)} · by Mochi B.</div><h1>${esc(g.title)}</h1><p>${esc(g.intro)}</p>
 <div class="facts">${g.facts.map(f=>`<span>${esc(f)}</span>`).join("")}</div>
 <div class="modes" role="group" aria-label="Show tips for"><b>Show my tips for a…</b><button class="chip" data-m="pro" aria-pressed="true">Commercial kitchen</button><button class="chip" data-m="home" aria-pressed="false">Home kitchen</button></div>
 ${g.items.map((it,i)=>`<h2><span class="gnum" style="background:${gcols[i%3]}">${i+1}</span>${esc(it.title)}</h2>

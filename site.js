@@ -20,7 +20,11 @@ const PRODUCTS = {
  hagensP500:{brand:"Hagen's",name:"P500 Parchment Paper (Jumbo Roll)",url:P+"6-rolls-hagens-p500-parchment-paper-jumbo-roll"},
  hagensP6040:{brand:"Hagen's",name:"P6040 Parchment Sheets",url:P+"hagens-pp6040-parchment-sheet-cartondeal"},
  hagensVG8K:{brand:"Hagen's",name:"VG8K Powder-Free Vinyl Gloves",url:P+"10-boxes-hagen-s-vg8k-powder-free-vinyl-gloves"},
- blueskyHDPE:{brand:"BlueSky",name:"Disposable HDPE Plastic Gloves",url:P+"bluesky-hdpe-gloves"}
+ blueskyHDPE:{brand:"BlueSky",name:"Disposable HDPE Plastic Gloves",url:P+"bluesky-hdpe-gloves"},
+ kobensF1300:{brand:"KoBens",name:"F1300 Cling Film",url:P+"kobensf3030-clingfilm-carton-deal"},
+ classiwipesCW501:{brand:"Classiwipes",name:"CW501 Wet Wipes (3X thick)",url:P+"960pcs-classiwipes-501-restaurant-individually-wrapped-wet-wipes"},
+ classiwipesCW308:{brand:"Classiwipes",name:"CW308 Wet Wipes (2X thick)",url:P+"1-008-classiwipes-308-restaurant-individually-wrapped-wet-wipes"},
+ classiwipesCW301:{brand:"Classiwipes",name:"CW301 Wet Wipes (1X thick)",url:P+"2000-pcs-classiwipes-301-restaurant-individually-wrapped-wet-wipes"}
 };
 const POSTS = [
  {id:"gingerbread-men",title:"Christmas gingerbread men that lift right off the tray",date:"8 Dec 2026",cat:"Baking",col:"#b5651d",icon:"cake",img:"gingerbread-men-kitchen.webp",imgPos:"50% 45%",alt:"Smiling baker holding a gingerbread man beside a gift box of decorated gingerbread men and a roll of Hagen's P500 Parchment Paper in a Christmas kitchen",
@@ -112,7 +116,7 @@ const GUIDES = [
     text:"If you only need a pack or two for your own kitchen, you'll also find Golaa's brands on Shopee and Lazada."}
   ],
   toolsHeading:"What I order by the carton",
-  tools:[["hagensVG7","Powder-free vinyl gloves for prep and serving."],["hagensP500","PFAS-free parchment for trays and baking."],["jishinsOil","Food-contact safe oil-absorbent paper."],["kobensV101","Colour-coded, HACCP & GMP ready kitchen cloths."]],
+  tools:[["hagensVG7","Powder-free vinyl gloves for prep and serving."],["hagensP500","PFAS-free parchment for trays and baking."],["jishinsOil","Food-contact safe oil-absorbent paper."],["kobensV101","Colour-coded, HACCP & GMP ready kitchen cloths."],["blueskyHDPE","Disposable HDPE gloves for fast food assembly and buffets."],["nagaawaF300","Cling film for covering trays and prepped food."],["kobensF1300","Cling film for wrapping and food storage."],["nagaawaM75","Aluminium foil for wrapping, baking and lining trays."],["jishinsLiner","Tempura paper liners for plating fried food."],["classiwipesCW501","Individually wrapped wet wipes, 960 pcs per carton."],["classiwipesCW308","Individually wrapped wet wipes, 1,008 pcs per carton."],["classiwipesCW301","Individually wrapped wet wipes, 2,000 pcs per carton."]],
   links:[["Shop carton deals on Golaa Store","https://www.golaa.com.my/product"],["Delivery and pick-up details","https://www.golaa.com.my/delivery"],["6 kitchen must-haves for pro and home kitchens","/kitchen-hacks/kitchen-must-haves/"],["9 ways to use oil-absorbent paper with meat and seafood","/kitchen-hacks/jishins-meat-seafood-hacks/"]],
   tags:["GolaaStore","cartondeal","catering","smallbusiness","Malaysia"]},
  {id:"jishins-meat-seafood-hacks",title:"9 ways to use oil-absorbent paper with meat and seafood (Part 1)",date:"8 Dec 2026",img:"jishins-gourmet-paper.webp",showCover:true,alt:"A pack of Jishins Oil-Absorbent Gourmet Paper with an unrolled roll on a wooden kitchen counter",

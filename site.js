@@ -18,7 +18,7 @@ const PRODUCTS = {
  nagaawaM75:{brand:"Nagaawa",name:"M75 Aluminium Foil",url:P+"nagaawa-m75-aluminium-foil-6-rolls"},
  nagaawaF300:{brand:"Nagaawa",name:"F300 Cling Film",url:P+"nagaawa-f300-cling-film-6-rolls"},
  hagensP500:{brand:"Hagen's",name:"P500 Parchment Paper (Jumbo Roll)",url:P+"6-rolls-hagens-p500-parchment-paper-jumbo-roll"},
- hagensPP6040:{brand:"Hagen's",name:"PP6040 Parchment Sheets",url:P+"hagens-pp6040-parchment-sheet-cartondeal"},
+ hagensP6040:{brand:"Hagen's",name:"P6040 Parchment Sheets",url:P+"hagens-pp6040-parchment-sheet-cartondeal"},
  hagensVG8K:{brand:"Hagen's",name:"VG8K Powder-Free Vinyl Gloves",url:P+"10-boxes-hagen-s-vg8k-powder-free-vinyl-gloves"},
  blueskyHDPE:{brand:"BlueSky",name:"Disposable HDPE Plastic Gloves",url:P+"bluesky-hdpe-gloves"}
 };
@@ -86,10 +86,10 @@ const GUIDES = [
   intro:"Café, cloud kitchen, food truck or just dinner for the family, every good kitchen has the same secret: the small essentials are always within reach. These are the six I keep stocked, and they work just as hard on a restaurant line as on my home counter.",
   facts:["6 must-haves","Pro & home tips","5 min read"],
   items:[
-   {products:["hagensP500","hagensPP6040"],title:"Line every tray with PFAS-free parchment",img:"guide-parchment.webp",alt:"Hagen's parchment paper range: PP6040 sheets and P310, P450 and P500 rolls",
+   {products:["hagensP500","hagensP6040"],title:"Line every tray with PFAS-free parchment",img:"guide-parchment.webp",alt:"Hagen's parchment paper range: P6040 sheets and P310, P450 and P500 rolls",
     text:"Parchment is the quiet hero of my kitchen. Hagen's is silicone-coated on both sides, so either side is non-stick, and it's PFAS-free, which I care about when paper touches hot food.",
     why:["Cakes, tarts and macarons lift off cleanly, no greasing","Tray lined means clean-up takes seconds","Perfect for steaming fish or veg in a parcel","Comes as rolls or pre-cut 60 × 40 cm sheets"],
-    pro:"The P500 jumbo roll cuts to any tray size. Too busy to cut? PP6040 sheets fit standard 60 × 40 cm trays.",
+    pro:"The P500 jumbo roll cuts to any tray size. Too busy to cut? P6040 sheets fit standard 60 × 40 cm trays.",
     home:"One roll lasts ages. I use it for weekend cakes, air-fryer liners and lunchbox wraps."},
    {products:["kobensV101"],title:"Give every job its own colour of cloth",img:"guide-kobens-v101.webp",alt:"KoBens V101 3rd Generation kitchen cloth in pink, blue and green",
     text:"One cloth for everything is how cross-contamination starts. KoBens V101 comes in pink, blue and green, so each colour gets its own job. The 3rd generation is versatile, low-lint and, according to the box, 3X more absorbent.",

@@ -28,7 +28,7 @@ const PRODUCTS = {
  classiwipesCW301:{brand:"Classiwipes",name:"CW301 Wet Wipes (1X thick)",url:P+"2000-pcs-classiwipes-301-restaurant-individually-wrapped-wet-wipes"}
 };
 const POSTS = [
- {id:"salmon-boats",title:"Honey mustard salmon parchment boats for the week",date:"8 Dec 2026",cat:"Food prep",col:"#ff7a45",icon:"boat",
+ {id:"salmon-boats",title:"Honey mustard salmon parchment boats for the week",date:"8 Dec 2026",cat:"Food prep",col:"#ff7a45",icon:"boat",img:"salmon-boats.webp",alt:"Four honey mustard salmon boats with asparagus and mushroom in Hagen's parchment paper tied with string, on a baking tray",
   intro:"Bake four salmon boats in one go, keep them in the fridge and you have a healthy lunch or dinner ready in minutes. Each portion of salmon, asparagus and mushroom cooks in its own little parchment boat, so the juices stay in, nothing sticks and there's no tray to scrub. When you're hungry, just pop a boat in the microwave or air fryer.",
   facts:["Makes 4 boats","Prep 20 min","Bake 20 min","Fridge up to 3 days"],
   ingredients:["Hagen's parchment paper and kitchen string","4 pieces salmon fillet","1 bunch asparagus, hard ends trimmed","6 to 8 mushrooms, sliced","2 stalks spring onion, chopped","4 tbsp olive oil","A little salt","Honey mustard sauce: ¼ cup olive oil, 2 cloves garlic (crushed), 3 tbsp honey, 1 tsp Dijon mustard, a pinch of salt and a little black pepper"],

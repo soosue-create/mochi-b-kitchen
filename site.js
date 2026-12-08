@@ -1,224 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mochi B. Kitchen</title>
-<meta name="description" content="Mochi B.'s food blog: easy home recipes, baking, kitchen hacks and food stories from Malaysia, with the kitchen tools I use.">
-<meta property="og:title" content="Mochi B. Kitchen: recipes and food stories">
-<meta property="og:description" content="Easy home recipes, baking and kitchen tips from Malaysia.">
-<meta property="og:image" content="/mons-bee.webp">
-<link rel="icon" href="/mons-bee-face.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-/* VOICE: chatty, warm home-cook blogger talking to friends
-   IDEA: a recipe card pinned on a sunny kitchen wall; each post is a card
-   PICTURE: layered SVG kitchen counter: baking tray, rolling pin, bowl, steam
-   COLOUR and TYPE: Mochi B. blue dominant, honey yellow support, coral accent; Baloo 2 + Nunito
-   LAYOUT: sticky nav, full-width bands, post cards in wrapping grids, single-column articles */
-:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#0e1430);--ink:light-dark(#141a33,#f3f1ea);--soft:light-dark(#4a5170,#b9bdd3);--blue:light-dark(#2f5be0,#3d64f0);--deep:light-dark(#16307f,#0a1550);--sun:#ffc93c;--coral:#ff5a4e;--card:light-dark(#ffffff,#18204a);--line:light-dark(#ece3cf,#2a3466);--tint:light-dark(#fff1c9,#232d5e)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
-h1{font-size:clamp(36px,6vw,54px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px;line-height:1.2}
-a{color:inherit}.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--coral);color:#fff;font-weight:800;text-decoration:none;border:0;font-size:16px;cursor:pointer}
-.btn.alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
-.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-.note{font-size:13px;color:var(--soft);margin:.6em 0 0}.view{display:none}.view.on{display:block}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-
-<style>
-header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
-.nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
-.logo{font:800 28px/1 "Baloo 2",sans-serif;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px;color:#fff}
-.logo img{width:40px;height:40px}
-.nav a.l{text-decoration:none;font-weight:700;padding:10px 4px;border-bottom:3px solid transparent}
-.nav a.l[aria-current]{border-color:var(--sun)}
-</style>
-<header><nav class="nav" aria-label="Main">
-<a class="logo" href="#home"><img src="mons-bee-face.webp" alt="" width="40" height="40" style="border-radius:50%;object-fit:cover;background:#fff">Mochi B.</a>
-<a class="l" href="#home">Home</a><a class="l" href="#recipes">Recipes</a><a class="l" href="#hacks">Kitchen Hacks</a><a class="l" href="#about">About</a><a class="l" href="#contact">Contact</a>
-</nav></header>
-
-<main>
-<!-- HOME -->
-<section class="view" id="v-home">
-<style>
-.hero{background:var(--blue);color:#fff}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
-.hero p{font-size:19px;max-width:34em;color:#e6e9ff}.hero .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.hero .btn.alt{color:#fff}.scene{position:relative;display:grid;place-items:center}.scene img{position:relative;width:min(100%,460px);height:auto;border-radius:50%;border:12px solid var(--sun);box-shadow:0 18px 40px #0003;background:#fff;animation:bob 4s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-8px)}}
-.catrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.cat{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--tint);font-weight:800;text-decoration:none}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
-</style>
-<div class="hero band"><div class="wrap">
-<div>
-<h1>Home cooking, made easy and fun.</h1>
-<p>Hi, I'm Mochi B.! I share simple recipes, baking projects, kitchen hacks and food stories from my Malaysian kitchen, plus the tools that make cooking easier.</p>
-<div class="btns"><a class="btn" href="#recipes">Browse recipes</a><a class="btn alt" href="#about">About me</a></div>
-</div>
-<div class="scene"><img src="mons-bee.webp" alt="Mochi B., a fluffy blue monster, waving hello" width="620" height="598"></div>
-</div></div>
-
-<div class="band"><div class="wrap">
-<h2>Latest recipes</h2>
-<div class="posts" id="home-posts"></div>
-<h2 style="margin-top:48px">Find a recipe by category</h2>
-<div class="catrow" id="home-cats"></div>
-<div class="tipband"><div><h2>Kitchen hacks you'll love</h2><p>Clever ways to use parchment, foil, cling film and more, beyond the usual.</p></div><a class="btn" href="#hacks">See all hacks</a></div>
-<div id="home-feat"></div>
-<div class="tipgrid" id="home-tips"></div>
-</div></div>
-</section>
-
-<!-- RECIPES -->
-<section class="view" id="v-recipes">
-<style>
-.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
-.post{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
-.cv{display:grid;place-items:center}.cv svg{width:38%;height:auto}.post .cv{height:150px}
-.cv.ph{overflow:hidden;background:var(--tint)}.cv.ph img{width:100%;height:100%;object-fit:cover;display:block}.post .cv.ph{height:auto;aspect-ratio:3/2}article>.cv.ph{height:auto}article>.cv.ph img{height:auto}
-.post .in{padding:18px 20px 22px}.post small{color:var(--soft);font-weight:700}.post p{margin:0;color:var(--soft)}
-.post:hover h3{text-decoration:underline}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 22px}
-.chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Nunito,sans-serif;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
-.search{width:100%;max-width:420px;font:16px Nunito,sans-serif;padding:12px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:46px}
-</style>
-<div class="band"><div class="wrap">
-<h1>All recipes</h1>
-<input class="search" id="q" type="search" placeholder="Search recipes, e.g. cookies" aria-label="Search recipes">
-<div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
-<div class="posts" id="all-posts"></div>
-<p id="empty" hidden>No recipes match that yet.</p>
-</div></div>
-</section>
-
-<!-- ARTICLE -->
-<section class="view" id="v-post">
-<style>
-article{max-width:740px;margin:0 auto}article>.cv{height:220px;border-radius:24px;margin-bottom:24px}
-article p,article li{font-size:18px}article h2{font-size:28px;margin-top:1.3em}
-.meta{color:var(--soft);font-weight:700;margin-bottom:14px}
-.facts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.facts span{background:var(--tint);border-radius:14px;padding:8px 14px;font-weight:800;white-space:nowrap}
-.tip{background:var(--tint);border-left:6px solid var(--sun);border-radius:14px;padding:16px 20px;margin:20px 0}
-ol.steps{padding-left:1.2em}ol.steps li{margin-bottom:14px}ol.steps b{display:block;font-family:"Baloo 2",sans-serif;font-size:20px}
-.used{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:12px}
-.tool{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
-.tool b{font-size:17px}.tool .btn{min-height:44px;align-self:flex-start;padding:0 18px;font-size:15px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.tags span{font-size:14px;color:var(--blue);font-weight:800}
-.byline{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:30px}
-.byline svg{width:54px;height:54px;flex:none}
-</style>
-<div class="band"><article id="article"></article></div>
-</section>
-
-
-<!-- KITCHEN HACKS -->
-<section class="view" id="v-hacks">
-<style>
-.tipband{margin-top:56px;background:var(--sun);color:#141a33;border-radius:26px;padding:24px 28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
-.tipband h2{margin:0 0 4px}.tipband p{margin:0}
-.tipgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:22px}
-.tipc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;text-decoration:none;display:flex;flex-direction:column;gap:8px}
-.tipc .num{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 20px "Baloo 2",sans-serif;color:#fff}
-.tipc small{color:var(--blue);font-weight:800}.tipc p{margin:0;color:var(--soft)}
-.tipc:hover h3{text-decoration:underline}
-.tiphero{background:var(--deep);color:#fff}.tiphero p{color:#dfe3ff;max-width:40em;font-size:19px;margin:0}
-.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:20px 0}
-.vs div{border-radius:18px;padding:16px 18px}.vs .u{background:var(--tint)}.vs .c{background:var(--blue);color:#fff}
-.vs b{display:block;font:800 18px "Baloo 2",sans-serif;margin-bottom:4px}
-.howpic{margin:16px 0 22px;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}.howpic img{display:block;width:100%;height:auto}
-.safe{border:2px dashed var(--coral);border-radius:16px;padding:12px 16px;margin:18px 0}
-.feat{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;text-decoration:none;margin:22px 0 26px}
-.feat img{display:block;width:100%;height:auto;border-radius:18px}.feat small{color:var(--blue);font-weight:800}.feat p{margin:0;color:var(--soft)}.feat:hover h3{text-decoration:underline}
-.gpic{display:block;width:100%;max-width:480px;height:auto;margin:16px auto;border-radius:22px}
-.gnum{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff;font:800 19px "Baloo 2",sans-serif;margin-right:10px;vertical-align:middle}
-.modes{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 18px;margin:20px 0}.modes b{font:700 20px "Baloo 2",sans-serif;margin-right:auto}
-#article[data-mode=pro] .m-home,#article[data-mode=home] .m-pro{display:none}
-.match{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}.match div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}.match small{display:block;color:var(--blue);font-weight:800}
-@media(max-width:600px){.vs{grid-template-columns:1fr}.feat{grid-template-columns:1fr}}
-</style>
-<div class="tiphero band"><div class="wrap">
-<h1>Kitchen Hacks</h1>
-<p>Parchment, foil, cling film, freezer paper and more can do a lot more than you think. Here are my favourite kitchen hacks, tried and tested in my own kitchen.</p>
-</div></div>
-<div class="band"><div class="wrap">
-<div id="feat-guides"></div>
-<div class="filters" id="tip-filters" role="group" aria-label="Filter hacks by brand"></div>
-<div class="tipgrid" id="all-tips"></div>
-<p class="note">Sample hacks to show the layout. Replace them with your own.</p>
-</div></div>
-</section>
-
-<!-- ABOUT -->
-<section class="view" id="v-about">
-<style>
-.about .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
-.about p{max-width:38em}.box{background:var(--blue);color:#fff;border-radius:26px;padding:28px}
-.box dt{font:800 20px/1.2 "Baloo 2",sans-serif;color:var(--sun);margin-top:14px}.box dt:first-child{margin-top:0}.box dd{margin:4px 0 0}
-@media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
-</style>
-<div class="band about"><div class="wrap">
-<div>
-<h1>Hi, I'm Mochi B.</h1>
-<p>I'm a home cook and baker who loves turning everyday ingredients into something worth sharing. This blog is my recipe notebook: the bakes, the weeknight dinners, the kitchen hacks and the occasional disaster that taught me something.</p>
-<p>Every recipe here is tested in a normal Malaysian home kitchen, warm weather included. I keep the steps simple and tell you exactly which kitchen products I used, mostly Hagen's, KoBens, Jishins and Nagaawa, with a link so you can get the same result.</p>
-<p>Come say hi on Facebook, where the Friends of Golaa community shares their bakes, questions and kitchen wins.</p>
-<p class="note">Sample bio. Edit it to tell your own story.</p>
-</div>
-<dl class="box">
-<dt>Cooks in</dt><dd>Malaysia</dd>
-<dt>Writes about</dt><dd>Baking, easy home meals, food storage and kitchen hacks</dd>
-<dt>Community</dt><dd><a href="https://www.facebook.com/profile.php?id=61590637085526">Friends of Golaa on Facebook</a></dd>
-<dt>Kitchen tools I use</dt><dd>Hagen's, KoBens, Jishins and Nagaawa, from <a href="https://www.golaa.com.my">Golaa Store</a></dd>
-</dl>
-</div></div>
-</section>
-
-<!-- CONTACT -->
-<section class="view" id="v-contact">
-<style>
-.contact .wrap{max-width:720px}
-form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;margin-top:20px}
-label{font-weight:800;display:grid;gap:6px}
-input,textarea{font:16px Nunito,sans-serif;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
-</style>
-<div class="band contact"><div class="wrap">
-<h1>Say hello</h1>
-<p>Recipe questions, collaboration ideas or a bake you want me to try? Message me on <a href="https://www.facebook.com/profile.php?id=61590637085526">Facebook</a>, or write your note here and copy it into a message.</p>
-<form id="cf">
-<label>Your name<input id="cf-name" required autocomplete="name"></label>
-<label>Your message<textarea id="cf-msg" rows="5" required></textarea></label>
-<button class="btn" type="submit">Copy my message</button>
-<p id="cf-out" class="note" role="status"></p>
-</form>
-</div></div>
-</section>
-</main>
-
-<style>
-footer{background:var(--deep);color:#dfe3ff}footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center}
-footer a{text-decoration:none;font-weight:700;margin-right:16px}
-</style>
-<footer class="band"><div class="wrap">
-<div><strong style="font:800 24px 'Baloo 2',sans-serif;color:#fff">Mochi B. Kitchen</strong><p style="margin:.3em 0 0">Home cooking, made easy and fun.</p></div>
-<div><a href="#recipes">Recipes</a><a href="#hacks">Kitchen Hacks</a><a href="#about">About</a><a href="#contact">Contact</a><a href="https://www.facebook.com/profile.php?id=61590637085526">Facebook</a></div>
-<small>© <span id="yr"></span> Mochi B.</small>
-</div></footer>
-
-<script>
-{
-// ===== Edit your posts here =====
-// Every recipe must use at least one Golaa-brand product (Hagen's, KoBens, Jishins, Nagaawa, Classiwipes, BlueSky).
+/* Mochi B. Kitchen: all posts, hacks and guides live here.
+   Recipes are in POSTS, kitchen hacks in TIPS, longer Kitchen Hacks guides in GUIDES, product links in PRODUCTS.
+   After editing, Vercel runs build.mjs, which makes one real page per post for Google. */
+(function(G){
+"use strict";
 const P = "https://www.golaa.com.my/product-page/";
 const PRODUCTS = {
  hagensP810:{brand:"Hagen's",name:"P810 PFAS-Free 3D Embossed Parchment Paper",url:P+"hagen-s-p810-parchment-paper-3d-embossed-non-stick-parchment-paper-6-boxes"},
@@ -329,96 +113,110 @@ const GUIDES = [
 ];
 // ================================
 
-const $=s=>document.querySelector(s);
+
+const SITE = "https://mochi-b.vercel.app";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const A=s=>"/"+String(s).replace(/^\//,"");
+const postUrl=p=>`/recipes/${p.id}/`;
+const hackUrl=t=>`/kitchen-hacks/${t.id}/`;
 const ICONS={
  wing:`<path d="M30 70q-10-30 20-45q30-10 40 15q8 25-20 35q-20 8-40-5z" fill="#c9692b"/><path d="M40 62q10-20 30-22" stroke="#f3b04a" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="70" y="72" width="22" height="8" rx="4" fill="#fff" transform="rotate(30 80 76)"/>`,
  tempura:`<ellipse cx="50" cy="82" rx="40" ry="8" fill="#000" opacity=".15"/><path d="M14 74l36-56 36 56z" fill="#fff"/><path d="M30 70q0-30 14-40q10 10 6 40z" fill="#f3b04a"/><path d="M48 70q4-34 18-42q8 14 0 42z" fill="#e9a23b"/><path d="M44 30l-6-12M66 28l2-12" stroke="#ff5a4e" stroke-width="4" stroke-linecap="round"/>`,
  burger:`<ellipse cx="50" cy="84" rx="40" ry="7" fill="#000" opacity=".15"/><path d="M14 46q0-26 36-26t36 26z" fill="#f3b04a"/><rect x="12" y="48" width="76" height="8" rx="4" fill="#6bbf59"/><rect x="14" y="56" width="72" height="12" rx="6" fill="#7a3e1d"/><path d="M14 70h72q0 10-36 10t-36-10z" fill="#f3b04a"/>`,
  jar:`<rect x="22" y="20" width="56" height="70" rx="12" fill="#fff"/><rect x="26" y="12" width="48" height="12" rx="5" fill="#ffc93c"/><rect x="26" y="50" width="48" height="36" rx="8" fill="#f4e3c3"/><circle cx="40" cy="48" r="6" fill="#ff5a4e"/><circle cx="58" cy="46" r="5" fill="#ffc93c"/>`,
  cake:`<ellipse cx="50" cy="84" rx="40" ry="8" fill="#000" opacity=".15"/><path d="M14 46h72v34q-36 10-72 0z" fill="#9ed36a"/><ellipse cx="50" cy="46" rx="36" ry="10" fill="#c7ec9a"/><path d="M50 18q6 10 0 18q-6-8 0-18z" fill="#ffc93c"/>`};
-const cover=p=>p.img?`<div class="cv ph"><img src="${p.img}" alt="${esc(p.alt||p.title)}" loading="lazy"></div>`:`<div class="cv" style="background:linear-gradient(135deg,${p.col},${p.col}aa)"><svg viewBox="0 0 100 100" aria-hidden="true">${ICONS[p.icon]||""}</svg></div>`;
-const card=p=>`<a class="post" href="#${p.id}">${cover(p)}<div class="in"><small>${esc(p.cat)} · ${esc(p.date)}</small><h3>${esc(p.title)}</h3><p>${esc(p.intro.split(". ")[0])}.</p></div></a>`;
-const cats=["All",...new Set(POSTS.map(p=>p.cat))];let cur="All";
-
-$("#home-posts").innerHTML=POSTS.slice(0,3).map(card).join("");
-$("#home-cats").innerHTML=cats.slice(1).map(c=>`<a class="cat" href="#recipes" data-c="${esc(c)}">${esc(c)}</a>`).join("");
-$("#home-cats").addEventListener("click",e=>{const a=e.target.closest(".cat");if(a)cur=a.dataset.c;});
-
-const drawList=()=>{
- const q=$("#q").value.trim().toLowerCase();
- $("#filters").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
- const list=POSTS.filter(p=>(cur==="All"||p.cat===cur)&&(!q||(p.title+p.intro+p.tags.join(" ")).toLowerCase().includes(q)));
- $("#all-posts").innerHTML=list.map(card).join("");$("#empty").hidden=list.length>0;
-};
-$("#filters").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){cur=b.dataset.c;drawList();}});
-$("#q").addEventListener("input",drawList);
-
-const avatar=`<img src="mons-bee-face.webp" alt="Mochi B." width="54" height="54" style="border-radius:50%;flex:none;background:#fff">`;
+const cover=p=>p.img?`<div class="cv ph"><img src="${A(p.img)}" alt="${esc(p.alt||p.title)}" loading="lazy"></div>`:`<div class="cv" style="background:linear-gradient(135deg,${p.col},${p.col}aa)"><svg viewBox="0 0 100 100" aria-hidden="true">${ICONS[p.icon]||""}</svg></div>`;
+const card=p=>`<a class="post" href="${postUrl(p)}">${cover(p)}<div class="in"><small>${esc(p.cat)} · ${esc(p.date)}</small><h3>${esc(p.title)}</h3><p>${esc(p.intro.split(". ")[0])}.</p></div></a>`;
+const cats=["All",...new Set(POSTS.map(p=>p.cat))];
+const catLinks=()=>cats.slice(1).map(c=>`<a class="cat" href="/recipes/?cat=${encodeURIComponent(c)}">${esc(c)}</a>`).join("");
+const catChips=cur=>cats.map(c=>`<button class="chip" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+const listPosts=(cur,q)=>POSTS.filter(p=>(cur==="All"||p.cat===cur)&&(!q||(p.title+p.intro+p.tags.join(" ")).toLowerCase().includes(q)));
+const avatar=`<img src="/mons-bee-face.webp" alt="Mochi B." width="54" height="54" style="border-radius:50%;flex:none;background:#fff">`;
+const toolCard=(k,d)=>{const x=PRODUCTS[k];return `<div class="tool"><small style="color:var(--blue);font-weight:800">${esc(x.brand)}</small><b>${esc(x.name)}</b>${d?`<span>${esc(d)}</span>`:""}<a class="btn" href="${x.url}">Buy now</a></div>`};
 const article=p=>`${cover(p)}<div class="meta">${esc(p.cat)} · ${esc(p.date)} · by Mochi B.</div><h1>${esc(p.title)}</h1><p>${esc(p.intro)}</p>
 <div class="facts">${p.facts.map(f=>`<span>${esc(f)}</span>`).join("")}</div>
 <h2>Ingredients</h2><ul>${p.ingredients.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>
 <h2>Method</h2><ol class="steps">${p.steps.map(([h,t])=>`<li><b>${esc(h)}</b>${esc(t)}</li>`).join("")}</ol>
 <div class="tip"><strong>Mochi B.'s tip:</strong> ${esc(p.tip)}</div>
-<h2>What I used</h2><div class="used">${p.tools.map(([k,d])=>{const x=PRODUCTS[k];return `<div class="tool"><small style="color:var(--blue);font-weight:800">${esc(x.brand)}</small><b>${esc(x.name)}</b><span>${esc(d)}</span><a class="btn" href="${x.url}">Buy now</a></div>`}).join("")}</div>
+<h2>What I used</h2><div class="used">${p.tools.map(([k,d])=>toolCard(k,d)).join("")}</div>
 <div class="tags">${p.tags.map(t=>`<span>#${esc(t)}</span>`).join("")}</div>
-<div class="byline">${avatar}<div><strong>Mochi B.</strong><br>Home cook and baker sharing easy recipes from Malaysia. <a href="#about">More about me</a></div></div>
-<p><a href="#recipes">← All recipes</a></p>`;
-
-const tipCard=(t,i)=>{const x=PRODUCTS[t.product];const cols=["#ff5a4e","#2f5be0","#2f8a3a","#f0a400","#7a4bd6"];return `<a class="tipc" href="#${t.id}"><span class="num" style="background:${cols[i%5]}">${i+1}</span><small>${esc(x.brand)} · ${esc(x.name)}</small><h3>${esc(t.title)}</h3><p>${esc(t.clever)}</p></a>`};
-const tipBrands=["All",...new Set(TIPS.map(t=>PRODUCTS[t.product].brand))];let tcur="All";
-const drawTips=()=>{
- $("#tip-filters").innerHTML=tipBrands.map(b=>`<button class="chip" aria-pressed="${b===tcur}" data-b="${esc(b)}">${esc(b)}</button>`).join("");
- $("#all-tips").innerHTML=TIPS.map((t,i)=>[t,i]).filter(([t])=>tcur==="All"||PRODUCTS[t.product].brand===tcur).map(([t,i])=>tipCard(t,i)).join("");
-};
-$("#tip-filters").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){tcur=b.dataset.b;drawTips();}});
-$("#home-tips").innerHTML=TIPS.slice(0,3).map(tipCard).join("");
+<div class="byline">${avatar}<div><strong>Mochi B.</strong><br>Home cook and baker sharing easy recipes from Malaysia. <a href="/about/">More about me</a></div></div>
+<p><a href="/recipes/">← All recipes</a></p>`;
+const tcols=["#ff5a4e","#2f5be0","#2f8a3a","#f0a400","#7a4bd6"];
+const tipCard=(t,i)=>{const x=PRODUCTS[t.product];return `<a class="tipc" href="${hackUrl(t)}"><span class="num" style="background:${tcols[i%5]}">${i+1}</span><small>${esc(x.brand)} · ${esc(x.name)}</small><h3>${esc(t.title)}</h3><p>${esc(t.clever)}</p></a>`};
+const tipBrands=["All",...new Set(TIPS.map(t=>PRODUCTS[t.product].brand))];
+const brandChips=cur=>tipBrands.map(b=>`<button class="chip" aria-pressed="${b===cur}" data-b="${esc(b)}">${esc(b)}</button>`).join("");
+const tipCards=cur=>TIPS.map((t,i)=>[t,i]).filter(([t])=>cur==="All"||PRODUCTS[t.product].brand===cur).map(([t,i])=>tipCard(t,i)).join("");
 const tipPage=t=>{const x=PRODUCTS[t.product];return `<div class="meta">Kitchen hack · ${esc(x.brand)} · by Mochi B.</div><h1>${esc(t.title)}</h1>
 <div class="vs"><div class="u"><b>Usual use</b>${esc(t.usual)}</div><div class="c"><b>Clever use</b>${esc(t.clever)}</div></div>
-<h2>How to do it</h2>${t.pic?`<figure class="howpic"><img src="${t.pic}" alt="${esc(t.picAlt||t.title)}" loading="lazy"></figure>`:""}<ol class="steps">${t.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+<h2>How to do it</h2>${t.pic?`<figure class="howpic"><img src="${A(t.pic)}" alt="${esc(t.picAlt||t.title)}" loading="lazy"></figure>`:""}<ol class="steps">${t.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
 ${t.safe?`<div class="safe"><strong>Safety first:</strong> ${esc(t.safe)}</div>`:""}
-<h2>What I used</h2><div class="used"><div class="tool"><small style="color:var(--blue);font-weight:800">${esc(x.brand)}</small><b>${esc(x.name)}</b><a class="btn" href="${x.url}">Buy now</a></div></div>
+<h2>What I used</h2><div class="used">${toolCard(t.product)}</div>
 <div class="byline">${avatar}<div><strong>Mochi B.</strong><br>Got your own kitchen hack? Share it with me on <a href="https://www.facebook.com/profile.php?id=61590637085526">Facebook</a>.</div></div>
-<p><a href="#hacks">← All kitchen hacks</a></p>`};
-
+<p><a href="/kitchen-hacks/">← All kitchen hacks</a></p>`};
 const gcols=["#ff5a4e","#2f5be0","#2f8a3a"];
-const featCard=g=>`<a class="feat" href="#${g.id}"><img src="${g.img}" alt="${esc(g.alt)}" loading="lazy"><div><small>Kitchen guide · ${esc(g.date)}</small><h3>${esc(g.title)}</h3><p>${esc(g.intro.split(". ")[0])}.</p></div></a>`;
-$("#feat-guides").innerHTML=GUIDES.map(featCard).join("");
-$("#home-feat").innerHTML=GUIDES.slice(0,1).map(featCard).join("");
-const toolCard=k=>{const x=PRODUCTS[k];return `<div class="tool"><small style="color:var(--blue);font-weight:800">${esc(x.brand)}</small><b>${esc(x.name)}</b><a class="btn" href="${x.url}">Buy now</a></div>`};
+const featCard=g=>`<a class="feat" href="${hackUrl(g)}"><img src="${A(g.img)}" alt="${esc(g.alt)}" loading="lazy"><div><small>Kitchen guide · ${esc(g.date)}</small><h3>${esc(g.title)}</h3><p>${esc(g.intro.split(". ")[0])}.</p></div></a>`;
 const guidePage=g=>`<div class="meta">Kitchen Hacks · ${esc(g.date)} · by Mochi B.</div><h1>${esc(g.title)}</h1><p>${esc(g.intro)}</p>
 <div class="facts">${g.facts.map(f=>`<span>${esc(f)}</span>`).join("")}</div>
 <div class="modes" role="group" aria-label="Show tips for"><b>Show my tips for a…</b><button class="chip" data-m="pro" aria-pressed="true">Commercial kitchen</button><button class="chip" data-m="home" aria-pressed="false">Home kitchen</button></div>
 ${g.items.map((it,i)=>`<h2><span class="gnum" style="background:${gcols[i%3]}">${i+1}</span>${esc(it.title)}</h2>
 <div class="meta">${esc([...new Set(it.products.map(k=>PRODUCTS[k].brand))].join(" & "))}</div>
-<img class="gpic" src="${it.img}" alt="${esc(it.alt)}" loading="lazy"><p>${esc(it.text)}</p>
+<img class="gpic" src="${A(it.img)}" alt="${esc(it.alt)}" loading="lazy"><p>${esc(it.text)}</p>
 <ul>${it.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>
 <div class="tip"><span class="m-pro"><strong>Mochi B.'s tip (commercial):</strong> ${esc(it.pro)}</span><span class="m-home"><strong>Mochi B.'s tip (home):</strong> ${esc(it.home)}</span></div>
-<div class="used">${it.products.map(toolCard).join("")}</div>`).join("")}
+<div class="used">${it.products.map(k=>toolCard(k)).join("")}</div>`).join("")}
 <h2>Quick match: which one for which job?</h2><div class="match">${g.match.map(([j,n])=>`<div><small>${esc(j)}</small><b>${esc(n)}</b></div>`).join("")}</div>
 <p>Everything here is on <a href="https://www.golaa.com.my/product">Golaa Store</a>, with carton deals for businesses and <a href="https://www.golaa.com.my/small-quantity">smaller packs</a> for home cooks.</p>
 <div class="tags">${g.tags.map(t=>`<span>#${esc(t)}</span>`).join("")}</div>
-<div class="byline">${avatar}<div><strong>Mochi B.</strong><br>Home cook and baker sharing easy recipes from Malaysia. <a href="#about">More about me</a></div></div>
-<p><a href="#hacks">← All kitchen hacks</a></p>`;
-$("#article").addEventListener("click",e=>{const b=e.target.closest(".modes .chip");if(!b)return;$("#article").dataset.mode=b.dataset.m;b.parentNode.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));});
+<div class="byline">${avatar}<div><strong>Mochi B.</strong><br>Home cook and baker sharing easy recipes from Malaysia. <a href="/about/">More about me</a></div></div>
+<p><a href="/kitchen-hacks/">← All kitchen hacks</a></p>`;
+const VIEWS={"":"home","recipes":"recipes","kitchen-hacks":"hacks","about":"about","contact":"contact"};
+const route=path=>{
+ const parts=String(path||"/").split(/[?#]/)[0].split("/").filter(Boolean);
+ const r={view:VIEWS[parts[0]||""]||null,nav:null,post:null,tip:null,guide:null};
+ if(parts[0]==="recipes"&&parts[1]){r.post=POSTS.find(p=>p.id===parts[1])||null;r.view=r.post?"post":null;}
+ if(parts[0]==="kitchen-hacks"&&parts[1]){r.tip=TIPS.find(t=>t.id===parts[1])||null;r.guide=GUIDES.find(g=>g.id===parts[1])||null;r.view=(r.tip||r.guide)?"post":null;}
+ if(parts.length>2)r.view=null;
+ r.nav=r.post?"recipes":(r.tip||r.guide)?"hacks":r.view;
+ return r;};
+// Fills each container for a route: [container id, html]
+const fills=r=>{
+ if(r.view==="home")return [["home-posts",POSTS.slice(0,3).map(card).join("")],["home-cats",catLinks()],["home-feat",GUIDES.slice(0,1).map(featCard).join("")],["home-tips",TIPS.slice(0,3).map(tipCard).join("")]];
+ if(r.view==="recipes")return [["filters",catChips("All")],["all-posts",POSTS.map(card).join("")]];
+ if(r.view==="hacks")return [["feat-guides",GUIDES.map(featCard).join("")],["tip-filters",brandChips("All")],["all-tips",tipCards("All")]];
+ if(r.post)return [["article",article(r.post)]];
+ if(r.tip)return [["article",tipPage(r.tip)]];
+ if(r.guide)return [["article",guidePage(r.guide)]];
+ return [];};
+G.MB={SITE,PRODUCTS,POSTS,TIPS,GUIDES,esc,A,postUrl,hackUrl,route,fills};
 
-$("#cf").addEventListener("submit",async e=>{e.preventDefault();const t=`Hi Mochi B., I'm ${$("#cf-name").value}. ${$("#cf-msg").value}`;
+if(typeof document==="undefined")return;
+const $=s=>document.querySelector(s);
+// Old #links (shared before real pages existed) go to the new pages
+const h=location.hash.slice(1);
+if(h){const m={home:"/",recipes:"/recipes/",hacks:"/kitchen-hacks/",about:"/about/",contact:"/contact/"};let to=m[h];
+ if(!to&&POSTS.some(p=>p.id===h))to="/recipes/"+h+"/";
+ if(!to&&(TIPS.some(t=>t.id===h)||GUIDES.some(g=>g.id===h)))to="/kitchen-hacks/"+h+"/";
+ if(to){location.replace(to);return;}}
+const r=route(location.pathname);
+const v=r.view||"home";
+document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+document.querySelectorAll(".nav a.l").forEach(a=>{if(a.dataset.k===r.nav)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+if(v==="recipes"){
+ let cur=new URLSearchParams(location.search).get("cat")||"All";if(!cats.includes(cur))cur="All";
+ const drawList=()=>{const q=$("#q").value.trim().toLowerCase();$("#filters").innerHTML=catChips(cur);const list=listPosts(cur,q);$("#all-posts").innerHTML=list.map(card).join("");$("#empty").hidden=list.length>0;};
+ $("#filters").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){cur=b.dataset.c;drawList();}});
+ $("#q").addEventListener("input",drawList);drawList();
+}
+if(v==="hacks"){
+ let tcur="All";
+ const drawTips=()=>{$("#tip-filters").innerHTML=brandChips(tcur);$("#all-tips").innerHTML=tipCards(tcur);};
+ $("#tip-filters").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){tcur=b.dataset.b;drawTips();}});
+}
+if(r.guide){$("#article").addEventListener("click",e=>{const b=e.target.closest(".modes .chip");if(!b)return;$("#article").dataset.mode=b.dataset.m;b.parentNode.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));});}
+const cf=$("#cf");
+if(cf)cf.addEventListener("submit",async e=>{e.preventDefault();const t=`Hi Mochi B., I'm ${$("#cf-name").value}. ${$("#cf-msg").value}`;
  try{await navigator.clipboard.writeText(t);$("#cf-out").textContent="Copied! Paste it into a Facebook message to Mochi B.";}catch(err){$("#cf-out").textContent="Couldn't copy automatically. Select your message and copy it yourself.";}});
 $("#yr").textContent=new Date().getFullYear();
 
-const show=()=>{
- const h=location.hash.slice(1)||"home";const post=POSTS.find(p=>p.id===h);const tip=TIPS.find(t=>t.id===h);const guide=GUIDES.find(g=>g.id===h);
- const v=(post||tip||guide)?"post":(["home","recipes","hacks","about","contact"].includes(h)?h:"home");
- document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
- document.querySelectorAll(".nav a.l").forEach(a=>{if(a.getAttribute("href")==="#"+(post?"recipes":(tip||guide)?"hacks":v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
- $("#article").dataset.mode="pro";
- if(post){$("#article").innerHTML=article(post);document.title=post.title+" | Mochi B.";}else if(tip){$("#article").innerHTML=tipPage(tip);document.title=tip.title+" | Mochi B.";}else if(guide){$("#article").innerHTML=guidePage(guide);document.title=guide.title+" | Mochi B.";}else document.title="Mochi B. Kitchen";
- if(v==="hacks")drawTips();
- if(v==="recipes")drawList();
- window.scrollTo(0,0);
-};
-show();addEventListener("hashchange",show);
-}
-</script>
-</body>
-</html>
+})(globalThis);

@@ -23,8 +23,8 @@ const PRODUCTS = {
  blueskyHDPE:{brand:"BlueSky",name:"Disposable HDPE Plastic Gloves",url:P+"bluesky-hdpe-gloves"}
 };
 const POSTS = [
- {id:"gingerbread-men",title:"Christmas gingerbread men that lift right off the tray",date:"8 Dec 2026",cat:"Baking",col:"#b5651d",icon:"cake",img:"gingerbread-men.webp",imgPos:"50% 80%",alt:"Gingerbread men decorated with royal icing and red fondant bows in a red Christmas gift box, next to a gingerbread man in a Santa hat",
-  video:{id:"OBEWrQ80h0U",title:"Christmas Gingerbread Men Recipe | Hagen's P500 Parchment Paper",uploaded:"2026-12-03T22:02:52-08:00",duration:"PT1M9S"},
+ {id:"gingerbread-men",title:"Christmas gingerbread men that lift right off the tray",date:"8 Dec 2026",cat:"Baking",col:"#b5651d",icon:"cake",img:"gingerbread-men-baker.webp",imgPos:"50% 58%",alt:"Smiling baker holding a gingerbread man beside a gift box of decorated gingerbread men and a roll of Hagen's P500 Parchment Paper in a Christmas kitchen",
+  video:{id:"OBEWrQ80h0U",poster:"gingerbread-men.webp",title:"Christmas Gingerbread Men Recipe | Hagen's P500 Parchment Paper",uploaded:"2026-12-03T22:02:52-08:00",duration:"PT1M9S"},
   intro:"Bake, gift and share the joy this Christmas! These cute gingerbread men are rolled between two sheets of parchment, baked with no greasing and lifted straight off the tray. Then I decorate them on the same sheet, so cleanup is easy.",
   facts:["Oven 175°C","Bake 8 to 10 min"],
   ingredients:["125 g unsalted butter","100 g brown sugar","60 g honey","1 egg","350 g plain flour","2 tsp ground ginger","1 tsp cinnamon","¼ tsp each nutmeg and cloves","½ tsp baking soda","¼ tsp salt","Royal icing: 150 g icing sugar, 30 g pasteurised egg white, ½ tsp lemon juice","Decoration: red fondant"],

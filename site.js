@@ -82,6 +82,33 @@ const TIPS = [
 // ================================
 // ===== Edit your kitchen guides here (longer Kitchen Hacks posts) =====
 const GUIDES = [
+ {id:"jishins-meat-seafood-hacks",title:"9 ways to use oil-absorbent paper with meat and seafood",date:"8 Dec 2026",img:"jishins-9-ways.webp",alt:"Jishins Oil-Absorbent Gourmet Paper with the title 9 ways with meat and seafood",
+  video:{id:"EG69yoOo5Lo",title:"Clever Kitchen Hacks with Jishins Gourmet Paper (Part 1)",uploaded:"2026-10-14T22:24:23-07:00",duration:"PT1M28S",poster:"jishins-9-ways-poster.webp",heading:"Watch all 9 hacks"},
+  intro:"Oil-absorbent paper isn't just for draining fried food. I keep a roll of Jishins Gourmet Paper next to my chopping board for raw meat and seafood too. Here are 9 ways I use it, from the fridge to the freezer to the soup pot.",
+  facts:["9 hacks","Meat & seafood","2 min read"],
+  items:[
+   {title:"Blot and wrap raw meat",img:"jishins-blot-wrap-meat.webp",alt:"Hands pressing a sheet of oil-absorbent paper onto a raw steak on a tray",
+    text:"Pat steaks and chops dry, then wrap them in a fresh sheet before they go into the fridge box. Less liquid means a better sear later and a cleaner fridge."},
+   {title:"Reduce surface ice on fish",img:"jishins-surface-ice.webp",alt:"Wrapping a fish fillet in oil-absorbent paper before freezing",
+    text:"Wrap fish fillets in a sheet before they go into the freezer box. The paper takes up the extra moisture, so you get less ice on the surface."},
+   {title:"Freeze patties without sticking",img:"jishins-freeze-patties.webp",alt:"Stacking burger patties with a sheet of paper between each one",
+    text:"Put a sheet between each burger patty before freezing. They come apart easily, so you only take out what you need."},
+   {title:"Catch the thaw drip",img:"jishins-thaw-drip.webp",alt:"A raw steak thawing on a sheet of oil-absorbent paper on a steel tray",
+    text:"Thaw meat on a sheet laid on a tray. It catches the drips, so the juice doesn't pool around the meat or run through your fridge."},
+   {title:"Pat seafood dry before cooking",img:"jishins-pat-seafood-dry.webp",alt:"Patting raw prawns dry with oil-absorbent paper on a chopping board",
+    text:"Dry prawns and fish on a sheet before they hit the pan. Dry seafood sears instead of steaming, and you get less oil splatter."},
+   {title:"Marinate with less",img:"jishins-marinate.webp",alt:"Laying a sheet of paper over chicken pieces in a tray of marinade",
+    text:"Lay a sheet over the meat in its marinade. It keeps the marinade against the meat, so you can use less."},
+   {title:"One wipe, then bin it",img:"jishins-one-wipe.webp",alt:"Wiping a kitchen counter with a sheet of oil-absorbent paper",
+    text:"Wipe raw meat juice off the counter with a sheet, then throw it away. No dirty cloth spreading raw juices around the kitchen."},
+   {title:"Wipe between raw and cooked",img:"jishins-wipe-raw-cooked.webp",alt:"Wiping a wooden chopping board with oil-absorbent paper",
+    text:"When you switch from raw to cooked food, wipe the board with a fresh sheet, then wash it as usual before you cut anything cooked."},
+   {title:"Skim fat off soup",img:"jishins-skim-fat.webp",alt:"Laying a sheet of oil-absorbent paper on the surface of a chicken stew to lift off the fat",
+    text:"Lay a sheet flat on the surface of a stew or soup for a moment, then lift it off with tongs. It takes the oily layer with it.",
+    safe:"The pot is hot. Always lift the paper with tongs, never your fingers."}
+  ],
+  tools:[["jishinsOil","Food-contact safe oil-absorbent paper. 80 sheets per pack of 2 rolls."]],
+  tags:["kitchenhacks","Jishins","oilabsorbentpaper","foodprep","seafood"]},
  {id:"kitchen-must-haves",title:"6 kitchen must-haves for pro and home kitchens",date:"8 Dec 2026",img:"guide-parchment.webp",alt:"Hagen's parchment paper range",
   intro:"Café, cloud kitchen, food truck or just dinner for the family, every good kitchen has the same secret: the small essentials are always within reach. These are the six I keep stocked, and they work just as hard on a restaurant line as on my home counter.",
   facts:["6 must-haves","Pro & home tips","5 min read"],
@@ -143,7 +170,7 @@ const catChips=cur=>cats.map(c=>`<button class="chip" aria-pressed="${c===cur}" 
 const listPosts=(cur,q)=>POSTS.filter(p=>(cur==="All"||p.cat===cur)&&(!q||(p.title+p.intro+p.tags.join(" ")).toLowerCase().includes(q)));
 const avatar=`<img src="/mons-bee-face.webp" alt="Mochi B." width="54" height="54" style="border-radius:50%;flex:none;background:#fff">`;
 const toolCard=(k,d)=>{const x=PRODUCTS[k];return `<div class="tool"><small style="color:var(--blue);font-weight:800">${esc(x.brand)}</small><b>${esc(x.name)}</b>${d?`<span>${esc(d)}</span>`:""}<a class="btn" href="${x.url}">Buy now</a></div>`};
-const videoBlock=p=>{const v=p.video;return `<h2>Watch me make it</h2><div class="yt" data-yt="${esc(v.id)}" data-title="${esc(v.title)}"><button class="yt-play" type="button" aria-label="Play video: ${esc(v.title)}"><img src="${A(v.poster||p.img)}" alt="" loading="lazy"><span class="yt-btn" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 12.9.1 24 .1 24s0 11.1 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35.1 67.9 24 67.9 24s0-11.1-1.4-16.3z" fill="#ff0000"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></span></button></div><p class="ytlink"><a href="https://www.youtube.com/shorts/${esc(v.id)}">Watch on YouTube</a></p>`};
+const videoBlock=p=>{const v=p.video;return `<h2>${esc(v.heading||"Watch me make it")}</h2><div class="yt" data-yt="${esc(v.id)}" data-title="${esc(v.title)}"><button class="yt-play" type="button" aria-label="Play video: ${esc(v.title)}"><img src="${A(v.poster||p.img)}" alt="" loading="lazy"><span class="yt-btn" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 12.9.1 24 .1 24s0 11.1 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35.1 67.9 24 67.9 24s0-11.1-1.4-16.3z" fill="#ff0000"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></span></button></div><p class="ytlink"><a href="https://www.youtube.com/shorts/${esc(v.id)}">Watch on YouTube</a></p>`};
 const article=p=>`${cover(p)}<div class="meta">${esc(p.cat)} · ${esc(p.date)} · by Mochi B.</div><h1>${esc(p.title)}</h1><p>${esc(p.intro)}</p>
 <div class="facts">${p.facts.map(f=>`<span>${esc(f)}</span>`).join("")}</div>
 <h2>Ingredients</h2><ul>${p.ingredients.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>
@@ -170,14 +197,17 @@ const gcols=["#ff5a4e","#2f5be0","#2f8a3a"];
 const featCard=g=>`<a class="feat" href="${hackUrl(g)}"><img src="${A(g.img)}" alt="${esc(g.alt)}" loading="lazy"><div><small>Kitchen guide · ${esc(g.date)}</small><h3>${esc(g.title)}</h3><p>${esc(g.intro.split(". ")[0])}.</p></div></a>`;
 const guidePage=g=>`<div class="meta">Kitchen Hacks · ${esc(g.date)} · by Mochi B.</div><h1>${esc(g.title)}</h1><p>${esc(g.intro)}</p>
 <div class="facts">${g.facts.map(f=>`<span>${esc(f)}</span>`).join("")}</div>
-<div class="modes" role="group" aria-label="Show tips for"><b>Show my tips for a…</b><button class="chip" data-m="pro" aria-pressed="true">Commercial kitchen</button><button class="chip" data-m="home" aria-pressed="false">Home kitchen</button></div>
+${g.video?videoBlock(g):""}
+${g.items.some(it=>it.pro)?`<div class="modes" role="group" aria-label="Show tips for"><b>Show my tips for a…</b><button class="chip" data-m="pro" aria-pressed="true">Commercial kitchen</button><button class="chip" data-m="home" aria-pressed="false">Home kitchen</button></div>`:""}
 ${g.items.map((it,i)=>`<h2><span class="gnum" style="background:${gcols[i%3]}">${i+1}</span>${esc(it.title)}</h2>
-<div class="meta">${esc([...new Set(it.products.map(k=>PRODUCTS[k].brand))].join(" & "))}</div>
+${it.products?`<div class="meta">${esc([...new Set(it.products.map(k=>PRODUCTS[k].brand))].join(" & "))}</div>`:""}
 <img class="gpic" src="${A(it.img)}" alt="${esc(it.alt)}" loading="lazy"><p>${esc(it.text)}</p>
-<ul>${it.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>
-<div class="tip"><span class="m-pro"><strong>Mochi B.'s tip (commercial):</strong> ${esc(it.pro)}</span><span class="m-home"><strong>Mochi B.'s tip (home):</strong> ${esc(it.home)}</span></div>
-<div class="used">${it.products.map(k=>toolCard(k)).join("")}</div>`).join("")}
-<h2>Quick match: which one for which job?</h2><div class="match">${g.match.map(([j,n])=>`<div><small>${esc(j)}</small><b>${esc(n)}</b></div>`).join("")}</div>
+${it.why?`<ul>${it.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>`:""}
+${it.pro?`<div class="tip"><span class="m-pro"><strong>Mochi B.'s tip (commercial):</strong> ${esc(it.pro)}</span><span class="m-home"><strong>Mochi B.'s tip (home):</strong> ${esc(it.home)}</span></div>`:""}
+${it.safe?`<div class="safe"><strong>Safety first:</strong> ${esc(it.safe)}</div>`:""}
+${it.products?`<div class="used">${it.products.map(k=>toolCard(k)).join("")}</div>`:""}`).join("")}
+${g.tools?`<h2>What I used</h2><div class="used">${g.tools.map(([k,d])=>toolCard(k,d)).join("")}</div>`:""}
+${g.match?`<h2>Quick match: which one for which job?</h2><div class="match">${g.match.map(([j,n])=>`<div><small>${esc(j)}</small><b>${esc(n)}</b></div>`).join("")}</div>`:""}
 <p>Everything here is on <a href="https://www.golaa.com.my/product">Golaa Store</a>, with carton deals for businesses and <a href="https://www.golaa.com.my/small-quantity">smaller packs</a> for home cooks.</p>
 <div class="tags">${g.tags.map(t=>`<span>#${esc(t)}</span>`).join("")}</div>
 <div class="byline">${avatar}<div><strong>Mochi B.</strong><br>Home cook and baker sharing easy recipes from Malaysia. <a href="/about/">More about me</a></div></div>

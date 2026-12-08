@@ -70,11 +70,12 @@ for (const t of TIPS) {
 }
 for (const g of GUIDES) {
   add(hackUrl(g), {
-    title: `${g.title} | Mochi B.`, desc: clip(g.intro), image: A(g.img), type: "article", date: iso(g.date), kw: ["kitchen must-haves", ...new Set(g.items.flatMap(it => it.products.map(k => `${PRODUCTS[k].brand} ${PRODUCTS[k].name}`)))],
+    title: `${g.title} | Mochi B.`, desc: clip(g.intro), image: A(g.img), type: "article", date: iso(g.date), kw: [g.title, ...new Set([...g.items.flatMap(it => (it.products || []).map(k => `${PRODUCTS[k].brand} ${PRODUCTS[k].name}`)), ...(g.tools || []).map(([k]) => `${PRODUCTS[k].brand} ${PRODUCTS[k].name}`)])],
     ld: {
       "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.intro,
       image: g.items.map(it => SITE + A(it.img)), author, publisher, datePublished: iso(g.date),
       mainEntityOfPage: SITE + hackUrl(g),
+      ...(g.video ? { video: { "@type": "VideoObject", name: g.video.title, description: g.intro, thumbnailUrl: [SITE + A(g.video.poster || g.img), `https://i.ytimg.com/vi/${g.video.id}/maxresdefault.jpg`], uploadDate: g.video.uploaded, duration: g.video.duration, embedUrl: `https://www.youtube.com/embed/${g.video.id}`, url: `https://www.youtube.com/shorts/${g.video.id}` } } : {}),
     },
   });
 }

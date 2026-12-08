@@ -14,33 +14,35 @@ const MB = ctx.MB;
 const { SITE, POSTS, TIPS, GUIDES, PRODUCTS, esc, A, postUrl, hackUrl, route, fills } = MB;
 const template = fs.readFileSync(path.join(root, "template.html"), "utf8");
 const year = new Date().getFullYear();
+// Brand keywords on every page (also written into visible text, titles and descriptions, which is what Google actually reads)
+const KEYWORDS = ["Golaa", "Golaa Store", "Hagen's", "KoBens", "Jishins", "BlueSky", "Nagaawa", "Mochi Monster", "Golaa Mochi", "Mochi B. Kitchen"];
 
 const MONTHS = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
 const iso = d => { const [day, mon, yr] = d.split(" "); return `${yr}-${String(MONTHS[mon]).padStart(2, "0")}-${String(day).padStart(2, "0")}`; };
 const clip = (s, n = 155) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n - 1)) + "…");
 const mins = (facts, words) => { for (const f of facts) { const m = f.match(new RegExp(`^(${words}) (\\d+) min`, "i")); if (m) return `PT${m[2]}M`; } };
-const author = { "@type": "Person", name: "Mochi B.", url: SITE + "/about/" };
+const author = { "@type": "Person", name: "Mochi B.", alternateName: ["Golaa Mochi", "Mochi Monster"], url: SITE + "/about/" };
 const publisher = { "@type": "Organization", name: "Mochi B. Kitchen", logo: { "@type": "ImageObject", url: SITE + "/mons-bee-face.webp" } };
 
 const pages = [];
 const add = (urlPath, meta) => pages.push({ urlPath, ...meta });
 
 add("/", {
-  title: "Mochi B. Kitchen: easy home recipes and kitchen hacks from Malaysia",
-  desc: "Mochi B.'s food blog: easy home recipes, baking, kitchen hacks and food stories from Malaysia, with the kitchen tools I use.",
+  title: "Mochi B. Kitchen by Golaa Mochi: easy recipes and kitchen hacks",
+  desc: "Golaa Mochi's food blog from Malaysia: easy recipes, baking and kitchen hacks by the Mochi Monster, using Hagen's, KoBens, Jishins, BlueSky and Nagaawa from Golaa Store.",
   image: "/mons-bee.webp",
-  ld: { "@context": "https://schema.org", "@type": "WebSite", name: "Mochi B. Kitchen", url: SITE + "/" },
+  ld: { "@context": "https://schema.org", "@type": "WebSite", name: "Mochi B. Kitchen", alternateName: ["Golaa Mochi", "Mochi Monster"], url: SITE + "/", keywords: KEYWORDS.join(", ") },
 });
 add("/recipes/", { title: "All recipes | Mochi B. Kitchen", desc: "Easy home recipes from Mochi B.'s Malaysian kitchen: Japanese, easy meals, food prep and baking, with the tools I use.", image: "/mons-bee.webp" });
-add("/kitchen-hacks/", { title: "Kitchen Hacks | Mochi B. Kitchen", desc: "Clever ways to use parchment, foil, cling film, freezer paper and more, plus kitchen must-have guides, tried and tested by Mochi B.", image: "/mons-bee.webp" });
-add("/about/", { title: "About Mochi B. | Mochi B. Kitchen", desc: "Hi, I'm Mochi B., a home cook and baker in Malaysia sharing simple recipes, kitchen hacks and the tools I use.", image: "/mons-bee.webp" });
+add("/kitchen-hacks/", { title: "Kitchen Hacks | Mochi B. Kitchen", desc: "Clever kitchen hacks with Hagen's, KoBens, Jishins, BlueSky and Nagaawa from Golaa Store: parchment, foil, cling film, freezer paper and more, tested by the Mochi Monster.", image: "/mons-bee.webp" });
+add("/about/", { title: "About Mochi B. | Mochi B. Kitchen", desc: "Hi, I'm Mochi B., also known as Golaa Mochi, the Mochi Monster: a home cook and baker in Malaysia using Hagen's, KoBens, Jishins, BlueSky and Nagaawa from Golaa Store.", image: "/mons-bee.webp" });
 add("/contact/", { title: "Contact Mochi B. | Mochi B. Kitchen", desc: "Recipe questions, collaboration ideas or a bake you want Mochi B. to try? Say hello.", image: "/mons-bee.webp" });
 
 for (const p of POSTS) {
   const img = p.img ? A(p.img) : "/mons-bee.webp";
   const yieldFact = p.facts.find(f => /^(Serves|Makes)/i.test(f));
   add(postUrl(p), {
-    title: `${p.title} | Mochi B.`, desc: clip(p.intro), image: img, type: "article", date: iso(p.date),
+    title: `${p.title} | Mochi B.`, desc: clip(p.intro), image: img, type: "article", date: iso(p.date), kw: [p.title, p.cat, ...p.tools.map(([k]) => `${PRODUCTS[k].brand} ${PRODUCTS[k].name}`)],
     ld: {
       "@context": "https://schema.org", "@type": "Recipe", name: p.title, description: p.intro, image: [SITE + img],
       author, datePublished: iso(p.date), recipeCategory: p.cat, keywords: p.tags.join(", "),
@@ -56,7 +58,7 @@ for (const t of TIPS) {
   const x = PRODUCTS[t.product];
   add(hackUrl(t), {
     title: `${t.title} | Mochi B. Kitchen Hacks`, desc: clip(`${t.clever} A kitchen hack with ${x.brand} ${x.name}, tried and tested by Mochi B.`),
-    image: t.pic ? A(t.pic.split("?")[0]) : "/mons-bee.webp", type: "article",
+    image: t.pic ? A(t.pic.split("?")[0]) : "/mons-bee.webp", type: "article", kw: [t.title, "kitchen hack", `${x.brand} ${x.name}`],
     ld: {
       "@context": "https://schema.org", "@type": "HowTo", name: t.title, description: t.clever,
       ...(t.pic ? { image: SITE + A(t.pic.split("?")[0]) } : {}),
@@ -67,7 +69,7 @@ for (const t of TIPS) {
 }
 for (const g of GUIDES) {
   add(hackUrl(g), {
-    title: `${g.title} | Mochi B.`, desc: clip(g.intro), image: A(g.img), type: "article", date: iso(g.date),
+    title: `${g.title} | Mochi B.`, desc: clip(g.intro), image: A(g.img), type: "article", date: iso(g.date), kw: ["kitchen must-haves", ...new Set(g.items.flatMap(it => it.products.map(k => `${PRODUCTS[k].brand} ${PRODUCTS[k].name}`)))],
     ld: {
       "@context": "https://schema.org", "@type": "Article", headline: g.title, description: g.intro,
       image: g.items.map(it => SITE + A(it.img)), author, publisher, datePublished: iso(g.date),
@@ -85,6 +87,7 @@ const render = (pg, { noindex = false } = {}) => {
     .replaceAll("{{URL}}", SITE + pg.urlPath)
     .replaceAll("{{IMAGE}}", SITE + pg.image)
     .replaceAll("{{OGTYPE}}", pg.type || "website")
+    .replace("{{KEYWORDS}}", esc([...new Set([...(pg.kw || []), ...KEYWORDS])].join(", ")))
     .replace("{{ROBOTS}}", noindex ? '<meta name="robots" content="noindex">\n' : "")
     .replace("{{JSONLD}}", pg.ld ? `<script type="application/ld+json">${JSON.stringify(pg.ld).replace(/</g, "\\u003c")}</script>` : "")
     .replace("{{YEAR}}", String(year))

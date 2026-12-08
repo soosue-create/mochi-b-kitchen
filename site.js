@@ -4,25 +4,26 @@
 (function(G){
 "use strict";
 const P = "https://www.golaa.com.my/product-page/";
+const W = id=>`https://static.wixstatic.com/media/${id}/v1/fit/w_500,h_500,q_90/file.jpg`;
 const PRODUCTS = {
  hagensP810:{brand:"Hagen's",name:"P810 PFAS-Free 3D Embossed Parchment Paper",url:P+"hagen-s-p810-parchment-paper-3d-embossed-non-stick-parchment-paper-6-boxes"},
  hagensP450:{brand:"Hagen's",name:"P450 Parchment Paper",url:P+"6-rolls-hagen-s-p450-parchment-paper"},
- hagensVG7:{brand:"Hagen's",name:"VG7 Powder-Free Vinyl Gloves",url:P+"10-boxes-hagen-s-vg7-powder-free-vinyl-gloves"},
+ hagensVG7:{brand:"Hagen's",name:"VG7 Powder-Free Vinyl Gloves",url:P+"10-boxes-hagen-s-vg7-powder-free-vinyl-gloves",img:W("ff1b7d_c74e39bcdea543c2ada1eedda8e83717~mv2.jpg")},
  hagensV101:{brand:"Hagen's",name:"V101 Kitchen Cloth",url:P+"hagen-s-v101-kitchen-cloth-10-boxes"},
- kobensFZ:{brand:"KoBens",name:"FZ4510 Freezer Paper",url:P+"kobens-fz4510-freezerpaper-carton-deal"},
- kobensB533:{brand:"KoBens",name:"B533 Pink Butcher Paper",url:P+"kobens-b533-pink-butcher-paper-6-rolls"},
+ kobensFZ:{brand:"KoBens",name:"FZ4510 Freezer Paper",url:P+"kobens-fz4510-freezerpaper-carton-deal",img:W("ff1b7d_64af5f32d93c4e1badc587ab848bf758~mv2.jpg")},
+ kobensB533:{brand:"KoBens",name:"B533 Pink Butcher Paper",url:P+"kobens-b533-pink-butcher-paper-6-rolls",img:W("49b93d_f389863e8e1c485d9c1f4718c5000309~mv2.jpg")},
  kobensHG110:{brand:"KoBens",name:"HG110 HDPE Gloves",url:P+"carton-deal-5000pcs-kobens-hg110-hdpe-gloves"},
- kobensV101:{brand:"KoBens",name:"V101 3rd Generation Kitchen Cloth",url:P+"kobens-v101-3rd-generation-kitchen-cloth-10-boxes-x-24pcs"},
- jishinsLiner:{brand:"Jishins",name:"Tempura Paper Liner",url:P+"2000-pcs-jishins-tempura-paper-liner"},
- jishinsOil:{brand:"Jishins",name:"Oil-Absorbent Gourmet Paper",url:P+"jishins-oil-absorbent-gourmet-paper-cartondealdeal"},
- nagaawaM75:{brand:"Nagaawa",name:"M75 Aluminium Foil",url:P+"nagaawa-m75-aluminium-foil-6-rolls"},
- nagaawaF300:{brand:"Nagaawa",name:"F300 Cling Film",url:P+"nagaawa-f300-cling-film-6-rolls"},
- hagensP500:{brand:"Hagen's",name:"P500 Parchment Paper (Jumbo Roll)",url:P+"6-rolls-hagens-p500-parchment-paper-jumbo-roll"},
+ kobensV101:{brand:"KoBens",name:"V101 3rd Generation Kitchen Cloth",url:P+"kobens-v101-3rd-generation-kitchen-cloth-10-boxes-x-24pcs",img:W("49b93d_dec5443e9d0a42fda069df1d622cde2c~mv2.jpg")},
+ jishinsLiner:{brand:"Jishins",name:"Tempura Paper Liner",url:P+"2000-pcs-jishins-tempura-paper-liner",img:W("ff1b7d_2a359df07d3b43c6a89a44cc2e701cf5~mv2.jpg")},
+ jishinsOil:{brand:"Jishins",name:"Oil-Absorbent Gourmet Paper",url:P+"jishins-oil-absorbent-gourmet-paper-cartondealdeal",img:W("ff1b7d_c256df53b640492e8430de2fe3d407ee~mv2.jpg")},
+ nagaawaM75:{brand:"Nagaawa",name:"M75 Aluminium Foil",url:P+"nagaawa-m75-aluminium-foil-6-rolls",img:W("49b93d_0a01188bc04d4d1d9cb9e5b00ec4cfd1~mv2.jpg")},
+ nagaawaF300:{brand:"Nagaawa",name:"F300 Cling Film",url:P+"nagaawa-f300-cling-film-6-rolls",img:W("49b93d_7a310a1d6ae44645a4681745a02e72f2~mv2.jpg")},
+ hagensP500:{brand:"Hagen's",name:"P500 Parchment Paper (Jumbo Roll)",url:P+"6-rolls-hagens-p500-parchment-paper-jumbo-roll",img:W("ff1b7d_e7a38065c1f24fb9b383cdcb6736c4bd~mv2.jpg")},
  hagensP6040:{brand:"Hagen's",name:"P6040 Parchment Sheets",url:P+"hagens-pp6040-parchment-sheet-cartondeal"},
  hagensVG8K:{brand:"Hagen's",name:"VG8K Powder-Free Vinyl Gloves",url:P+"10-boxes-hagen-s-vg8k-powder-free-vinyl-gloves"},
- blueskyHDPE:{brand:"BlueSky",name:"Disposable HDPE Plastic Gloves",url:P+"bluesky-hdpe-gloves"},
- kobensF1300:{brand:"KoBens",name:"F1300 Cling Film",url:P+"kobensf3030-clingfilm-carton-deal"},
- classiwipesCW501:{brand:"Classiwipes",name:"CW501 Wet Wipes (3X thick)",url:P+"960pcs-classiwipes-501-restaurant-individually-wrapped-wet-wipes"},
+ blueskyHDPE:{brand:"BlueSky",name:"Disposable HDPE Plastic Gloves",url:P+"bluesky-hdpe-gloves",img:W("ff1b7d_881f80dde0eb43d28411d2e836eaa237~mv2.jpg")},
+ kobensF1300:{brand:"KoBens",name:"F1300 Cling Film",url:P+"kobensf3030-clingfilm-carton-deal",img:W("ff1b7d_9c750aadf5e1472d97a581739e5d8ad2~mv2.jpg")},
+ classiwipesCW501:{brand:"Classiwipes",name:"CW501 Wet Wipes (3X thick)",url:P+"960pcs-classiwipes-501-restaurant-individually-wrapped-wet-wipes",img:W("ff1b7d_309f780d0d0d4cb5b655a431cccbd848~mv2.jpg")},
  classiwipesCW308:{brand:"Classiwipes",name:"CW308 Wet Wipes (2X thick)",url:P+"1-008-classiwipes-308-restaurant-individually-wrapped-wet-wipes"},
  classiwipesCW301:{brand:"Classiwipes",name:"CW301 Wet Wipes (1X thick)",url:P+"2000-pcs-classiwipes-301-restaurant-individually-wrapped-wet-wipes"}
 };
@@ -115,7 +116,7 @@ const GUIDES = [
    {title:"Just cooking at home?",
     text:"If you only need a pack or two for your own kitchen, you'll also find Golaa's brands on Shopee and Lazada."}
   ],
-  toolsHeading:"What I order by the carton",
+  toolsHeading:"What I order by the carton",photoCards:true,
   tools:[["hagensVG7","Powder-free vinyl gloves for prep and serving."],["hagensP500","PFAS-free parchment for trays and baking."],["jishinsOil","Food-contact safe oil-absorbent paper."],["kobensV101","Colour-coded, HACCP & GMP ready kitchen cloths."],["blueskyHDPE","Disposable HDPE gloves for fast food assembly and buffets."],["nagaawaF300","Cling film for covering trays and prepped food."],["kobensF1300","Cling film for wrapping and food storage."],["nagaawaM75","Aluminium foil for wrapping, baking and lining trays."],["jishinsLiner","Tempura paper liners for plating fried food."],["classiwipesCW501","Individually wrapped wet wipes, 960 pcs per carton."],["kobensB533","Unbleached, unwaxed pink butcher paper for BBQ and wrapping meat."],["kobensFZ","Freezer paper for portioning and freezing meat and seafood."]],
   links:[["Shop carton deals on Golaa Store","https://www.golaa.com.my/product"],["Delivery and pick-up details","https://www.golaa.com.my/delivery"],["6 kitchen must-haves for pro and home kitchens","/kitchen-hacks/kitchen-must-haves/"],["9 ways to use oil-absorbent paper with meat and seafood","/kitchen-hacks/jishins-meat-seafood-hacks/"]],
   tags:["GolaaStore","cartondeal","catering","smallbusiness","Malaysia"]},
@@ -207,6 +208,7 @@ const catLinks=()=>cats.slice(1).map(c=>`<a class="cat" href="/recipes/?cat=${en
 const catChips=cur=>cats.map(c=>`<button class="chip" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
 const listPosts=(cur,q)=>POSTS.filter(p=>(cur==="All"||p.cat===cur)&&(!q||(p.title+p.intro+p.tags.join(" ")).toLowerCase().includes(q)));
 const avatar=`<img src="/mons-bee-face.webp" alt="Mochi B." width="54" height="54" style="border-radius:50%;flex:none;background:#fff">`;
+const photoCard=(k,d)=>{const x=PRODUCTS[k];return `<a class="pcard" href="${x.url}">${x.img?`<img src="${x.img}" alt="${esc(x.brand+" "+x.name)}" loading="lazy" width="250" height="250">`:""}<small>${esc(x.brand)}</small><b>${esc(x.name)}</b>${d?`<span>${esc(d)}</span>`:""}</a>`};
 const toolCard=(k,d)=>{const x=PRODUCTS[k];return `<div class="tool"><small style="color:var(--blue);font-weight:800">${esc(x.brand)}</small><b>${esc(x.name)}</b>${d?`<span>${esc(d)}</span>`:""}<a class="btn" href="${x.url}">Buy now</a></div>`};
 const videoBlock=p=>{const v=p.video;return `<h2>${esc(v.heading||"Watch me make it")}</h2><div class="yt" data-yt="${esc(v.id)}" data-title="${esc(v.title)}"><button class="yt-play" type="button" aria-label="Play video: ${esc(v.title)}"><img src="${A(v.poster||p.img)}" alt="" loading="lazy"><span class="yt-btn" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 12.9.1 24 .1 24s0 11.1 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35.1 67.9 24 67.9 24s0-11.1-1.4-16.3z" fill="#ff0000"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></span></button></div><p class="ytlink"><a href="https://www.youtube.com/shorts/${esc(v.id)}">Watch on YouTube</a></p>`};
 const article=p=>`${cover(p)}<div class="meta">${esc(p.cat)} · ${esc(p.date)} · by Mochi B.</div><h1>${esc(p.title)}</h1><p>${esc(p.intro)}</p>
@@ -247,7 +249,7 @@ ${it.why?`<ul>${it.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>`:""}
 ${it.pro?`<div class="tip"><span class="m-pro"><strong>Mochi B.'s tip (commercial):</strong> ${esc(it.pro)}</span><span class="m-home"><strong>Mochi B.'s tip (home):</strong> ${esc(it.home)}</span></div>`:""}
 ${it.safe?`<div class="safe"><strong>Safety first:</strong> ${esc(it.safe)}</div>`:""}
 ${it.products?`<div class="used">${it.products.map(k=>toolCard(k)).join("")}</div>`:""}`).join("")}
-${g.tools?`<h2>${esc(g.toolsHeading||"What I used")}</h2><div class="used">${g.tools.map(([k,d])=>toolCard(k,d)).join("")}</div>`:""}
+${g.tools?`<h2>${esc(g.toolsHeading||"What I used")}</h2><div class="${g.photoCards?"pcards":"used"}">${g.tools.map(([k,d])=>(g.photoCards?photoCard:toolCard)(k,d)).join("")}</div>`:""}
 ${g.match?`<h2>Quick match: which one for which job?</h2><div class="match">${g.match.map(([j,n])=>`<div><small>${esc(j)}</small><b>${esc(n)}</b></div>`).join("")}</div>`:""}
 ${g.links?`<h2>Useful links</h2><ul>${g.links.map(([t,u])=>`<li><a href="${esc(u)}">${esc(t)}</a></li>`).join("")}</ul>`:`<p>Everything here is on <a href="https://www.golaa.com.my/product">Golaa Store</a>, with carton deals for businesses and <a href="https://www.golaa.com.my/small-quantity">smaller packs</a> for home cooks.</p>`}
 <div class="tags">${g.tags.map(t=>`<span>#${esc(t)}</span>`).join("")}</div>

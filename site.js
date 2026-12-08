@@ -249,7 +249,7 @@ ${it.why?`<ul>${it.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>`:""}
 ${it.pro?`<div class="tip"><span class="m-pro"><strong>Mochi B.'s tip (commercial):</strong> ${esc(it.pro)}</span><span class="m-home"><strong>Mochi B.'s tip (home):</strong> ${esc(it.home)}</span></div>`:""}
 ${it.safe?`<div class="safe"><strong>Safety first:</strong> ${esc(it.safe)}</div>`:""}
 ${it.products?`<div class="used">${it.products.map(k=>toolCard(k)).join("")}</div>`:""}`).join("")}
-${g.tools?`<h2>${esc(g.toolsHeading||"What I used")}</h2><div class="${g.photoCards?"pcards":"used"}">${g.tools.map(([k,d])=>(g.photoCards?photoCard:toolCard)(k,d)).join("")}</div>`:""}
+${g.tools?`<h2>${esc(g.toolsHeading||"What I used")}</h2><div class="${g.photoCards?"pcards":"used"}">${g.tools.map(([k,d])=>g.photoCards?photoCard(k):toolCard(k,d)).join("")}</div>`:""}
 ${g.match?`<h2>Quick match: which one for which job?</h2><div class="match">${g.match.map(([j,n])=>`<div><small>${esc(j)}</small><b>${esc(n)}</b></div>`).join("")}</div>`:""}
 ${g.links?`<h2>Useful links</h2><ul>${g.links.map(([t,u])=>`<li><a href="${esc(u)}">${esc(t)}</a></li>`).join("")}</ul>`:`<p>Everything here is on <a href="https://www.golaa.com.my/product">Golaa Store</a>, with carton deals for businesses and <a href="https://www.golaa.com.my/small-quantity">smaller packs</a> for home cooks.</p>`}
 <div class="tags">${g.tags.map(t=>`<span>#${esc(t)}</span>`).join("")}</div>

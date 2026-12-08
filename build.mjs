@@ -30,7 +30,7 @@ const add = (urlPath, meta) => pages.push({ urlPath, ...meta });
 add("/", {
   title: "Mochi B. Kitchen by Golaa Mochi: easy recipes and kitchen hacks",
   desc: "Golaa Mochi's food blog from Malaysia: easy recipes, baking and kitchen hacks by the Mochi Monster, using Hagen's, KoBens, Jishins, BlueSky and Nagaawa from Golaa Store.",
-  image: "/mons-bee.webp",
+  image: "/mochi-banner.webp",
   ld: { "@context": "https://schema.org", "@type": "WebSite", name: "Mochi B. Kitchen", alternateName: ["Golaa Mochi", "Mochi Monster"], url: SITE + "/", keywords: KEYWORDS.join(", ") },
 });
 add("/recipes/", { title: "All recipes | Mochi B. Kitchen", desc: "Easy home recipes from Mochi B.'s Malaysian kitchen: Japanese, easy meals, food prep and baking, with the tools I use.", image: "/mons-bee.webp" });

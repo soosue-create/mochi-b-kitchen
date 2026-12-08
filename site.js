@@ -87,7 +87,7 @@ const TIPS = [
 // ================================
 // ===== Edit your kitchen guides here (longer Kitchen Hacks posts) =====
 const GUIDES = [
- {id:"golaa-store",path:"/golaa-store/",listed:false,label:"Guide",title:"Kitchen supplies by the carton for small food businesses, caterers and events",date:"8 Dec 2026",img:"golaa-same-day-delivery.webp",showCover:true,alt:"Golaa banner: same day delivery within Klang Valley for orders placed before 11 am, with Mochi B. driving a Golaa delivery truck",
+ {id:"golaa-store",path:"/golaa-store/",label:"Guide",title:"Kitchen supplies by the carton for small food businesses, caterers and events",date:"8 Dec 2026",img:"golaa-same-day-delivery.webp",showCover:true,alt:"Golaa banner: same day delivery within Klang Valley for orders placed before 11 am, with Mochi B. driving a Golaa delivery truck",
   intro:"Running a café, a catering job or a weekend event means you can't run out of gloves, parchment or cloths halfway through service. That's when I order from Golaa Store, usually just one or two cartons at a time. Full disclosure: Golaa Mochi is the home-cooking blog of Golaa Store, so yes, I'm biased. Here's exactly how it works, so you can decide for yourself.",
   facts:["Carton deals","Same-day delivery in Klang Valley","Ready stock in PJ"],
   perks:[["icon-delivery.webp","Same-day delivery"],["icon-carton.webp","Carton or small"],["icon-pickup.webp","Self pick-up"],["icon-certified.webp","Food safety"],["icon-exchange.webp","1-to-1 exchange"],["icon-whatsapp.webp","WhatsApp support"],["icon-secure-payment.webp","Secure payment"]],

@@ -241,7 +241,7 @@ const ICONS={
 const cover=p=>p.img?`<div class="cv ph"><img src="${A(p.img)}" alt="${esc(p.alt||p.title)}" loading="lazy"${p.imgPos?` style="object-position:${esc(p.imgPos)}"`:""}></div>`:`<div class="cv" style="background:linear-gradient(135deg,${p.col},${p.col}aa)"><svg viewBox="0 0 100 100" aria-hidden="true">${ICONS[p.icon]||""}</svg></div>`;
 const first=t=>{const f=t.split(/(?<=[.!?])\s/)[0];return /[.!?]$/.test(f)?f:f+"."};
 const FEAT=()=>POSTS.find(p=>p.featured)||POSTS[0];
-const mfeatCard=p=>`<a class="mfeat" href="${postUrl(p)}"><div class="ph">${p.img?`<img src="${A(p.img)}" alt="${esc(p.alt||p.title)}">`:""}<span class="badge">★ ${esc(p.featured||"New recipe")}</span></div><div class="in"><small>${esc(p.cat)} · ${esc(p.date)}</small><h2>${esc(p.title)}</h2><p>${esc(first(p.intro))}</p><span class="go">Read the recipe →</span></div></a>`;
+const mfeatCard=p=>`<a class="mfeat" href="${postUrl(p)}"><div class="ph">${p.img?`<img src="${A(p.img)}" alt="${esc(p.alt||p.title)}">`:""}</div><div class="in"><small><b class="flab">★ ${esc(p.featured||"New recipe")}</b> · ${esc(p.cat)} · ${esc(p.date)}</small><h2>${esc(p.title)}</h2><p>${esc(first(p.intro))}</p><span class="go">Read the recipe →</span></div></a>`;
 const card=p=>`<a class="post" href="${postUrl(p)}">${cover(p)}<div class="in"><small>${esc(p.cat)} · ${esc(p.date)}</small><h3>${esc(p.title)}</h3><p>${esc(first(p.intro))}</p></div></a>`;
 const cats=["All",...new Set(POSTS.map(p=>p.cat))];
 const catLinks=()=>cats.slice(1).map(c=>`<a class="cat" href="/recipes/?cat=${encodeURIComponent(c)}">${esc(c)}</a>`).join("");

@@ -6,26 +6,26 @@
 const P = "https://www.golaa.com.my/product-page/";
 const W = id=>`https://static.wixstatic.com/media/${id}/v1/fit/w_500,h_500,q_90/file.jpg`;
 const PRODUCTS = {
- hagensP810:{brand:"Hagen's",name:"P810 PFAS-Free 3D Embossed Parchment Paper",url:P+"hagen-s-p810-parchment-paper-3d-embossed-non-stick-parchment-paper-6-boxes"},
- hagensP450:{brand:"Hagen's",name:"P450 Parchment Paper",url:P+"6-rolls-hagen-s-p450-parchment-paper"},
+ hagensP810:{brand:"Hagen's",name:"P810 PFAS-Free 3D Embossed Parchment Paper",url:P+"hagen-s-p810-parchment-paper-3d-embossed-non-stick-parchment-paper-6-boxes",img:W("49b93d_482caf0e8afb46ed8910f6aabd832357~mv2.jpg")},
+ hagensP450:{brand:"Hagen's",name:"P450 Parchment Paper",url:P+"6-rolls-hagen-s-p450-parchment-paper",img:W("ff1b7d_dd7db9ec591c46eda74c4b6f75f5f9fa~mv2.jpg")},
  hagensVG7:{brand:"Hagen's",name:"VG7 Powder-Free Vinyl Gloves",url:P+"10-boxes-hagen-s-vg7-powder-free-vinyl-gloves",img:W("ff1b7d_c74e39bcdea543c2ada1eedda8e83717~mv2.jpg")},
- hagensV101:{brand:"Hagen's",name:"V101 Kitchen Cloth",url:P+"hagen-s-v101-kitchen-cloth-10-boxes"},
+ hagensV101:{brand:"Hagen's",name:"V101 Kitchen Cloth",url:P+"hagen-s-v101-kitchen-cloth-10-boxes",img:W("ff1b7d_2f94a66559ac4bd39d6803d224b3f96e~mv2.jpg")},
  kobensFZ:{brand:"KoBens",name:"FZ4510 Freezer Paper",url:P+"kobens-fz4510-freezerpaper-carton-deal",img:W("ff1b7d_64af5f32d93c4e1badc587ab848bf758~mv2.jpg")},
  kobensB533:{brand:"KoBens",name:"B533 Pink Butcher Paper",url:P+"kobens-b533-pink-butcher-paper-6-rolls",img:W("49b93d_f389863e8e1c485d9c1f4718c5000309~mv2.jpg")},
- kobensHG110:{brand:"KoBens",name:"HG110 HDPE Gloves",url:P+"carton-deal-5000pcs-kobens-hg110-hdpe-gloves"},
+ kobensHG110:{brand:"KoBens",name:"HG110 HDPE Gloves",url:P+"carton-deal-5000pcs-kobens-hg110-hdpe-gloves",img:W("ff1b7d_a5a0e7b1cfc5439cabb2d5e9222499ff~mv2.jpg")},
  kobensV101:{brand:"KoBens",name:"V101 3rd Generation Kitchen Cloth",url:P+"kobens-v101-3rd-generation-kitchen-cloth-10-boxes-x-24pcs",img:W("49b93d_dec5443e9d0a42fda069df1d622cde2c~mv2.jpg")},
  jishinsLiner:{brand:"Jishins",name:"Tempura Paper Liner",url:P+"2000-pcs-jishins-tempura-paper-liner",img:W("ff1b7d_2a359df07d3b43c6a89a44cc2e701cf5~mv2.jpg")},
  jishinsOil:{brand:"Jishins",name:"Oil-Absorbent Gourmet Paper",url:P+"jishins-oil-absorbent-gourmet-paper-cartondealdeal",img:W("ff1b7d_cbe8493fb6034a56ba1ba548f3ff4048~mv2.jpg")},
  nagaawaM75:{brand:"Nagaawa",name:"M75 Aluminium Foil",url:P+"nagaawa-m75-aluminium-foil-6-rolls",img:W("49b93d_0a01188bc04d4d1d9cb9e5b00ec4cfd1~mv2.jpg")},
  nagaawaF300:{brand:"Nagaawa",name:"F300 Cling Film",url:P+"nagaawa-f300-cling-film-6-rolls",img:W("49b93d_7a310a1d6ae44645a4681745a02e72f2~mv2.jpg")},
  hagensP500:{brand:"Hagen's",name:"P500 Parchment Paper (Jumbo Roll)",url:P+"6-rolls-hagens-p500-parchment-paper-jumbo-roll",img:W("ff1b7d_693327c46e6340038f3652a9893e4ca6~mv2.jpg")},
- hagensP6040:{brand:"Hagen's",name:"P6040 Parchment Sheets",url:P+"hagens-pp6040-parchment-sheet-cartondeal"},
- hagensVG8K:{brand:"Hagen's",name:"VG8K Powder-Free Vinyl Gloves",url:P+"10-boxes-hagen-s-vg8k-powder-free-vinyl-gloves"},
+ hagensP6040:{brand:"Hagen's",name:"P6040 Parchment Sheets",url:P+"hagens-pp6040-parchment-sheet-cartondeal",img:W("ff1b7d_ff1458e9c60647fb9a7dfbff11bed752~mv2.jpg")},
+ hagensVG8K:{brand:"Hagen's",name:"VG8K Powder-Free Vinyl Gloves",url:P+"10-boxes-hagen-s-vg8k-powder-free-vinyl-gloves",img:W("ff1b7d_0d3a78f36fd041b18bbc8a8485b4567d~mv2.jpg")},
  blueskyHDPE:{brand:"BlueSky",name:"Disposable HDPE Plastic Gloves",url:P+"bluesky-hdpe-gloves",img:W("ff1b7d_590de9e96d164573985af91afee441b2~mv2.jpg")},
  kobensF1300:{brand:"KoBens",name:"F1300 Cling Film",url:P+"kobensf3030-clingfilm-carton-deal",img:W("ff1b7d_9c750aadf5e1472d97a581739e5d8ad2~mv2.jpg")},
  classiwipesCW501:{brand:"Classiwipes",name:"CW501 Wet Wipes (3X thick)",url:P+"960pcs-classiwipes-501-restaurant-individually-wrapped-wet-wipes",img:W("ff1b7d_309f780d0d0d4cb5b655a431cccbd848~mv2.jpg")},
- classiwipesCW308:{brand:"Classiwipes",name:"CW308 Wet Wipes (2X thick)",url:P+"1-008-classiwipes-308-restaurant-individually-wrapped-wet-wipes"},
- classiwipesCW301:{brand:"Classiwipes",name:"CW301 Wet Wipes (1X thick)",url:P+"2000-pcs-classiwipes-301-restaurant-individually-wrapped-wet-wipes"}
+ classiwipesCW308:{brand:"Classiwipes",name:"CW308 Wet Wipes (2X thick)",url:P+"1-008-classiwipes-308-restaurant-individually-wrapped-wet-wipes",img:W("ff1b7d_2834c934a9c14b1bab2dd323acc420a2~mv2.jpg")},
+ classiwipesCW301:{brand:"Classiwipes",name:"CW301 Wet Wipes (1X thick)",url:P+"2000-pcs-classiwipes-301-restaurant-individually-wrapped-wet-wipes",img:W("ff1b7d_f0431109758c4e65812639e50d59c643~mv2.jpg")}
 };
 const POSTS = [
  {id:"salmon-boats",title:"Honey mustard salmon parchment boats for the week",date:"8 Dec 2026",cat:"Food prep",col:"#ff7a45",icon:"boat",img:"salmon-boats.webp",alt:"Four honey mustard salmon boats with asparagus and mushroom in Hagen's parchment paper tied with string, on a baking tray",
@@ -219,7 +219,7 @@ const catChips=cur=>cats.map(c=>`<button class="chip" aria-pressed="${c===cur}" 
 const listPosts=(cur,q)=>POSTS.filter(p=>(cur==="All"||p.cat===cur)&&(!q||(p.title+p.intro+p.tags.join(" ")).toLowerCase().includes(q)));
 const avatar=`<img src="/mons-bee-face.webp" alt="Mochi B." width="54" height="54" style="border-radius:50%;flex:none;background:#fff">`;
 const photoCard=(k,d)=>{const x=PRODUCTS[k];return `<a class="pcard" href="${x.url}">${x.img?`<img src="${x.img}" alt="${esc(x.brand+" "+x.name)}" loading="lazy" width="250" height="250">`:""}<small>${esc(x.brand)}</small><b>${esc(x.name)}</b>${d?`<span>${esc(d)}</span>`:""}</a>`};
-const toolCard=(k,d)=>{const x=PRODUCTS[k];return `<div class="tool"><small style="color:var(--blue);font-weight:800">${esc(x.brand)}</small><b>${esc(x.name)}</b>${d?`<span>${esc(d)}</span>`:""}<a class="btn" href="${x.url}">Buy now</a></div>`};
+const toolCard=(k,d)=>{const x=PRODUCTS[k];return `<div class="tool${x.img?" haspic":""}">${x.img?`<a class="tpic" href="${x.url}" tabindex="-1" aria-hidden="true"><img src="${x.img}" alt="" loading="lazy" width="96" height="96"></a>`:""}<div class="tbody"><small style="color:var(--blue);font-weight:800">${esc(x.brand)}</small><b>${esc(x.name)}</b>${d?`<span>${esc(d)}</span>`:""}<a class="btn" href="${x.url}">Buy now</a></div></div>`};
 const videoBlock=p=>{const v=p.video;return `<h2>${esc(v.heading||"Watch me make it")}</h2><div class="yt" data-yt="${esc(v.id)}" data-title="${esc(v.title)}"><button class="yt-play" type="button" aria-label="Play video: ${esc(v.title)}"><img src="${A(v.poster||p.img)}" alt="" loading="lazy"><span class="yt-btn" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 12.9.1 24 .1 24s0 11.1 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35.1 67.9 24 67.9 24s0-11.1-1.4-16.3z" fill="#ff0000"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></span></button></div><p class="ytlink"><a href="https://www.youtube.com/shorts/${esc(v.id)}">Watch on YouTube</a></p>`};
 const article=p=>`${cover(p)}<div class="meta">${esc(p.cat)} · ${esc(p.date)} · by Mochi B.</div><h1>${esc(p.title)}</h1><p>${esc(p.intro)}</p>
 <div class="facts">${p.facts.map(f=>`<span>${esc(f)}</span>`).join("")}</div>

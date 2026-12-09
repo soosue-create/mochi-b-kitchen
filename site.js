@@ -36,7 +36,7 @@ const POSTS = [
   tip:"Want it extra fresh? Assemble the raw boats with the sauce, cover and keep them in the fridge for up to 1 day, then air fry at 180°C for 12 to 15 minutes. A squeeze of lime before eating makes it taste just-cooked.",
   tools:[["hagensP500","Folds into sturdy boats that hold the juices in, and goes from oven to fridge to microwave or air fryer."],["blueskyHDPE","Keeps hands clean and fish smell-free while handling raw salmon, and swaps easily between tasks."]],
   tags:["salmon","mealprep","foodprep","airfryer","Hagens","BlueSky"]},
- {id:"gingerbread-men",title:"Christmas gingerbread men that lift right off the tray",date:"8 Dec 2026",cat:"Baking",col:"#b5651d",icon:"cake",img:"gingerbread-men-kitchen.webp",imgPos:"50% 45%",alt:"Smiling baker holding a gingerbread man beside a gift box of decorated gingerbread men and a roll of Hagen's P500 Parchment Paper in a Christmas kitchen",
+ {id:"gingerbread-men",featured:"Christmas special",title:"Christmas gingerbread men that lift right off the tray",date:"8 Dec 2026",cat:"Baking",col:"#b5651d",icon:"cake",img:"gingerbread-men-kitchen.webp",imgPos:"50% 45%",alt:"Smiling baker holding a gingerbread man beside a gift box of decorated gingerbread men and a roll of Hagen's P500 Parchment Paper in a Christmas kitchen",
   video:{id:"OBEWrQ80h0U",poster:"gingerbread-men.webp",title:"Christmas Gingerbread Men Recipe | Hagen's P500 Parchment Paper",uploaded:"2026-12-03T22:02:52-08:00",duration:"PT1M9S"},
   intro:"Bake, gift and share the joy this Christmas! These cute gingerbread men are rolled between two sheets of parchment, baked with no greasing and lifted straight off the tray. Then I decorate them on the same sheet, so cleanup is easy.",
   facts:["Oven 175°C","Bake 8 to 10 min"],
@@ -211,7 +211,8 @@ const ICONS={
  cake:`<ellipse cx="50" cy="84" rx="40" ry="8" fill="#000" opacity=".15"/><path d="M14 46h72v34q-36 10-72 0z" fill="#9ed36a"/><ellipse cx="50" cy="46" rx="36" ry="10" fill="#c7ec9a"/><path d="M50 18q6 10 0 18q-6-8 0-18z" fill="#ffc93c"/>`};
 const cover=p=>p.img?`<div class="cv ph"><img src="${A(p.img)}" alt="${esc(p.alt||p.title)}" loading="lazy"${p.imgPos?` style="object-position:${esc(p.imgPos)}"`:""}></div>`:`<div class="cv" style="background:linear-gradient(135deg,${p.col},${p.col}aa)"><svg viewBox="0 0 100 100" aria-hidden="true">${ICONS[p.icon]||""}</svg></div>`;
 const first=t=>{const f=t.split(/(?<=[.!?])\s/)[0];return /[.!?]$/.test(f)?f:f+"."};
-const mfeatCard=p=>`<a class="mfeat" href="${postUrl(p)}"><div class="ph">${p.img?`<img src="${A(p.img)}" alt="${esc(p.alt||p.title)}">`:""}<span class="badge">★ New recipe</span></div><div class="in"><small>${esc(p.cat)} · ${esc(p.date)}</small><h2>${esc(p.title)}</h2><p>${esc(first(p.intro))}</p><span class="go">Read the recipe →</span></div></a>`;
+const FEAT=()=>POSTS.find(p=>p.featured)||POSTS[0];
+const mfeatCard=p=>`<a class="mfeat" href="${postUrl(p)}"><div class="ph">${p.img?`<img src="${A(p.img)}" alt="${esc(p.alt||p.title)}">`:""}<span class="badge">★ ${esc(p.featured||"New recipe")}</span></div><div class="in"><small>${esc(p.cat)} · ${esc(p.date)}</small><h2>${esc(p.title)}</h2><p>${esc(first(p.intro))}</p><span class="go">Read the recipe →</span></div></a>`;
 const card=p=>`<a class="post" href="${postUrl(p)}">${cover(p)}<div class="in"><small>${esc(p.cat)} · ${esc(p.date)}</small><h3>${esc(p.title)}</h3><p>${esc(first(p.intro))}</p></div></a>`;
 const cats=["All",...new Set(POSTS.map(p=>p.cat))];
 const catLinks=()=>cats.slice(1).map(c=>`<a class="cat" href="/recipes/?cat=${encodeURIComponent(c)}">${esc(c)}</a>`).join("");
@@ -277,7 +278,7 @@ const route=path=>{
  return r;};
 // Fills each container for a route: [container id, html]
 const fills=r=>{
- if(r.view==="home")return [["home-mfeat",mfeatCard(POSTS[0])],["home-posts",POSTS.slice(0,4).map(card).join("")],["home-cats",catLinks()],["home-feat",(LISTED.some(g=>g.pinned)?LISTED.filter(g=>g.pinned):LISTED.slice(0,1)).map(featCard).join("")],["home-tips",TIPS.slice(0,3).map(tipCard).join("")]];
+ if(r.view==="home")return [["home-mfeat",mfeatCard(FEAT())],["home-posts",[FEAT(),...POSTS.filter(p=>p!==FEAT())].slice(0,4).map(card).join("")],["home-cats",catLinks()],["home-feat",(LISTED.some(g=>g.pinned)?LISTED.filter(g=>g.pinned):LISTED.slice(0,1)).map(featCard).join("")],["home-tips",TIPS.slice(0,3).map(tipCard).join("")]];
  if(r.view==="recipes")return [["filters",catChips("All")],["all-posts",POSTS.map(card).join("")]];
  if(r.view==="hacks")return [["feat-guides",guidesOrdered().map(featCard).join("")],["tip-filters",brandChips("All")],["all-tips",tipCards("All")]];
  if(r.post)return [["article",article(r.post)]];

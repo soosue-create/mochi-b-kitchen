@@ -211,6 +211,7 @@ const ICONS={
  cake:`<ellipse cx="50" cy="84" rx="40" ry="8" fill="#000" opacity=".15"/><path d="M14 46h72v34q-36 10-72 0z" fill="#9ed36a"/><ellipse cx="50" cy="46" rx="36" ry="10" fill="#c7ec9a"/><path d="M50 18q6 10 0 18q-6-8 0-18z" fill="#ffc93c"/>`};
 const cover=p=>p.img?`<div class="cv ph"><img src="${A(p.img)}" alt="${esc(p.alt||p.title)}" loading="lazy"${p.imgPos?` style="object-position:${esc(p.imgPos)}"`:""}></div>`:`<div class="cv" style="background:linear-gradient(135deg,${p.col},${p.col}aa)"><svg viewBox="0 0 100 100" aria-hidden="true">${ICONS[p.icon]||""}</svg></div>`;
 const first=t=>{const f=t.split(/(?<=[.!?])\s/)[0];return /[.!?]$/.test(f)?f:f+"."};
+const mfeatCard=p=>`<a class="mfeat" href="${postUrl(p)}"><div class="ph">${p.img?`<img src="${A(p.img)}" alt="${esc(p.alt||p.title)}">`:""}<span class="badge">★ New recipe</span></div><div class="in"><small>${esc(p.cat)} · ${esc(p.date)}</small><h2>${esc(p.title)}</h2><p>${esc(first(p.intro))}</p><span class="go">Read the recipe →</span></div></a>`;
 const card=p=>`<a class="post" href="${postUrl(p)}">${cover(p)}<div class="in"><small>${esc(p.cat)} · ${esc(p.date)}</small><h3>${esc(p.title)}</h3><p>${esc(first(p.intro))}</p></div></a>`;
 const cats=["All",...new Set(POSTS.map(p=>p.cat))];
 const catLinks=()=>cats.slice(1).map(c=>`<a class="cat" href="/recipes/?cat=${encodeURIComponent(c)}">${esc(c)}</a>`).join("");
@@ -276,7 +277,7 @@ const route=path=>{
  return r;};
 // Fills each container for a route: [container id, html]
 const fills=r=>{
- if(r.view==="home")return [["home-posts",POSTS.slice(0,3).map(card).join("")],["home-cats",catLinks()],["home-feat",(LISTED.some(g=>g.pinned)?LISTED.filter(g=>g.pinned):LISTED.slice(0,1)).map(featCard).join("")],["home-tips",TIPS.slice(0,3).map(tipCard).join("")]];
+ if(r.view==="home")return [["home-mfeat",mfeatCard(POSTS[0])],["home-posts",POSTS.slice(0,4).map(card).join("")],["home-cats",catLinks()],["home-feat",(LISTED.some(g=>g.pinned)?LISTED.filter(g=>g.pinned):LISTED.slice(0,1)).map(featCard).join("")],["home-tips",TIPS.slice(0,3).map(tipCard).join("")]];
  if(r.view==="recipes")return [["filters",catChips("All")],["all-posts",POSTS.map(card).join("")]];
  if(r.view==="hacks")return [["feat-guides",guidesOrdered().map(featCard).join("")],["tip-filters",brandChips("All")],["all-tips",tipCards("All")]];
  if(r.post)return [["article",article(r.post)]];

@@ -35,7 +35,7 @@ add("/", {
 });
 add("/recipes/", { title: "All recipes | Mochi B. Kitchen", desc: "Easy home recipes from Mochi B.'s Malaysian kitchen: Japanese, easy meals, food prep and baking, with the tools I use.", image: "/mons-bee.webp" });
 add("/kitchen-hacks/", { title: "Kitchen Hacks | Mochi B. Kitchen", desc: "Clever kitchen hacks with Hagen's, KoBens, Jishins, BlueSky and Nagaawa from Golaa Store: parchment, foil, cling film, freezer paper and more, tested by the Mochi Monster.", image: "/mons-bee.webp" });
-add("/about/", { title: "About Mochi B. | Mochi B. Kitchen", desc: "Hi, I'm Mochi B., also known as Golaa Mochi, the Mochi Monster: a home cook and baker in Malaysia using Hagen's, KoBens, Jishins, BlueSky and Nagaawa from Golaa Store.", image: "/mons-bee.webp" });
+add("/about/", { title: "About Mochi B. | Mochi B. Kitchen", desc: "Hi, I'm Mochi B., the Mochi Monster: one of the Friends of Golaa, sharing easy recipes, food prep and kitchen hacks from Malaysia with Hagen's, KoBens, Jishins, BlueSky and Nagaawa.", image: "/mons-bee.webp" });
 add("/contact/", { title: "Contact Mochi B. | Mochi B. Kitchen", desc: "Recipe questions, collaboration ideas or a bake you want Mochi B. to try? Say hello.", image: "/mons-bee.webp" });
 
 for (const p of POSTS) {

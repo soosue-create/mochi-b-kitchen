@@ -259,7 +259,7 @@ ${p.video?videoBlock(p):""}
 <div class="tip"><strong>Mochi B.'s tip:</strong> ${esc(p.tip)}</div>
 <h2>What I used</h2><div class="used">${p.tools.map(([k,d])=>toolCard(k,d)).join("")}</div>
 <div class="tags">${p.tags.map(t=>`<span>#${esc(t)}</span>`).join("")}</div>
-<div class="byline">${avatar}<div><strong>Mochi B.</strong><br>Home cook and baker sharing easy recipes from Malaysia. <a href="/about/">More about me</a></div></div>
+<div class="byline">${avatar}<div><strong>Mochi B.</strong><br>One of the Friends of Golaa, sharing easy recipes and kitchen hacks from Malaysia. <a href="/about/">More about me</a></div></div>
 <p><a href="/recipes/">← All recipes</a></p>`;
 const tcols=["#ff5a4e","#2f5be0","#2f8a3a","#f0a400","#7a4bd6"];
 const tipCard=(t,i)=>{const x=PRODUCTS[t.product];return `<a class="tipc" href="${hackUrl(t)}"><span class="num" style="background:${tcols[i%5]}">${i+1}</span><small>${esc(x.brand)} · ${esc(x.name)}</small><h3>${esc(t.title)}</h3><p>${esc(t.clever)}</p></a>`};
@@ -293,7 +293,7 @@ ${g.tools?`<h2>${esc(g.toolsHeading||"What I used")}</h2><div class="${g.photoCa
 ${g.match?`<h2>Quick match: which one for which job?</h2><div class="match">${g.match.map(([j,n])=>`<div><small>${esc(j)}</small><b>${esc(n)}</b></div>`).join("")}</div>`:""}
 ${g.links?`<h2>Useful links</h2><ul>${g.links.map(([t,u])=>`<li><a href="${esc(u)}">${esc(t)}</a></li>`).join("")}</ul>`:`<p>Everything here is on <a href="https://www.golaa.com.my/product">Golaa Store</a>, with carton deals for businesses and <a href="https://www.golaa.com.my/small-quantity">smaller packs</a> for home cooks.</p>`}
 <div class="tags">${g.tags.map(t=>`<span>#${esc(t)}</span>`).join("")}</div>
-<div class="byline">${avatar}<div><strong>Mochi B.</strong><br>Home cook and baker sharing easy recipes from Malaysia. <a href="/about/">More about me</a></div></div>
+<div class="byline">${avatar}<div><strong>Mochi B.</strong><br>One of the Friends of Golaa, sharing easy recipes and kitchen hacks from Malaysia. <a href="/about/">More about me</a></div></div>
 <p>${g.path?`<a href="/">← Back to home</a>`:`<a href="/kitchen-hacks/">← All kitchen hacks</a>`}</p>`;
 const VIEWS={"":"home","recipes":"recipes","kitchen-hacks":"hacks","about":"about","contact":"contact"};
 const route=path=>{

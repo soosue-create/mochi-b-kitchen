@@ -121,8 +121,11 @@ fs.writeFileSync(path.join(out, "404.html"), render({ urlPath: "/", title: "Page
 for (const f of fs.readdirSync(root)) {
   if (/\.(webp|png|jpe?g|svg|ico)$/i.test(f) || f === "site.js" || /^google[0-9a-f]+\.html$/.test(f)) fs.copyFileSync(path.join(root, f), path.join(out, f));
 }
+// Games are standalone pages: copy them as they are
+if (fs.existsSync(path.join(root, "games"))) fs.cpSync(path.join(root, "games"), path.join(out, "games"), { recursive: true });
+const GAMES = ["/games/catch-the-cutlery/"];
 const today = new Date().toISOString().slice(0, 10);
-const urls = pages.map(pg => `  <url><loc>${SITE}${pg.urlPath}</loc><lastmod>${pg.date || today}</lastmod></url>`).join("\n");
+const urls = [...pages.map(pg => `  <url><loc>${SITE}${pg.urlPath}</loc><lastmod>${pg.date || today}</lastmod></url>`), ...GAMES.map(g => `  <url><loc>${SITE}${g}</loc><lastmod>${today}</lastmod></url>`)].join("\n");
 fs.writeFileSync(path.join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
 fs.writeFileSync(path.join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`Built ${pages.length} pages + 404, sitemap.xml and robots.txt in dist/`);

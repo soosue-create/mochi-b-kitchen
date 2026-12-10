@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catch the Cutlery with Mochi | Play and win a free Golaa sample</title>
+<meta name="description" content="Play Catch the Cutlery with Mochi B., the Mochi Monster. Catch Golaa chopsticks, cutlery packs, toothpicks and wet wipes, score 800 and claim a free sample.">
+<link rel="canonical" href="https://mochi-b.vercel.app/games/catch-the-cutlery/">
+<meta property="og:type" content="website"><meta property="og:title" content="Catch the Cutlery with Mochi"><meta property="og:description" content="Catch the falling Golaa goodies, score 800 and claim a free sample.">
+<meta property="og:url" content="https://mochi-b.vercel.app/games/catch-the-cutlery/"><meta property="og:image" content="https://mochi-b.vercel.app/mochi-banner.webp">
+<link rel="icon" href="/mons-bee-face.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: bright, bouncy, mobile-arcade
+   IDEA: a phone game cabinet: sky, rolling hills, Mochi with a basket
+   PICTURE: tall play field, products raining down, catch cards like the Golaa short
+   COLOUR and TYPE: sky blue, grass green, sunshine yellow, tomato accent; Baloo 2 bubble lettering + Nunito
+   LAYOUT: game first and centred, claim form in one calm column below */
+:root{color-scheme:light dark;--bg:light-dark(#dff0ff,#0c1830);--ink:light-dark(#10223d,#eef4ff);--soft:light-dark(#4a5d7a,#a9bbd6);--blue:#2f7de1;--blue2:light-dark(#1d5fb8,#6aaaff);--sun:#ffd23f;--tomato:#ff5a36;--card:light-dark(#ffffff,#16263f);--line:light-dark(#cfe0f5,#2a3d5c);--tile:light-dark(#f4f9ff,#13233a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+button,input,select,textarea{font:inherit}
+.btn{min-height:48px;padding:10px 26px;border:0;border-radius:999px;background:var(--tomato);color:#fff;font-weight:800;font-size:18px;cursor:pointer;box-shadow:0 4px 0 #c43b1d;touch-action:manipulation}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #c43b1d}
+.btn.ghost{background:transparent;color:var(--blue2);box-shadow:inset 0 0 0 2px var(--blue2)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.small{font-size:13px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;padding:12px 16px 0;font-weight:800}.top a{color:var(--blue2);text-decoration:none;min-height:32px}.top a:first-child{margin-right:auto}
+.wrap{max-width:560px;margin:0 auto;padding:clamp(12px,3vw,28px) 12px 0}
+.phone{position:relative;border-radius:30px;padding:10px;background:var(--blue);box-shadow:0 10px 0 #1d5fb8,0 24px 44px rgba(16,34,61,.28)}
+.field{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:9/15;max-height:calc(100vh - 60px);width:100%;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.field>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;gap:8px;z-index:3;pointer-events:none}
+.pill{background:rgba(255,255,255,.92);color:#10223d;border-radius:999px;padding:4px 14px;font-weight:800;font-size:14px;white-space:nowrap;box-shadow:0 2px 0 rgba(16,34,61,.15)}
+.pill b{font-family:"Baloo 2";font-size:22px;line-height:1;color:#1d5fb8;margin-left:4px}
+.pill.t b{color:var(--tomato)}
+.lives{letter-spacing:2px;color:var(--tomato);font-size:18px}
+.bubble{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;color:#fff;-webkit-text-stroke:2px #1d5fb8;paint-order:stroke fill;text-shadow:0 4px 0 #1d5fb8}
+.ov{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:18px;text-align:center}
+.ov[hidden]{display:none}
+.ov.dim{background:rgba(16,34,61,.35);backdrop-filter:blur(2px)}
+.panel{background:var(--card);border-radius:24px;padding:20px;max-width:380px;width:100%;box-shadow:0 6px 0 rgba(16,34,61,.2)}
+.title{font-size:clamp(44px,12vw,64px);line-height:.95}
+.lvl{display:inline-block;background:var(--sun);color:#10223d;border-radius:8px;padding:2px 14px;font-family:"Baloo 2";font-weight:800;font-size:20px;margin-top:6px}
+.mo{width:130px;height:auto;filter:drop-shadow(0 8px 6px rgba(16,34,61,.25))}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0;font-size:12px;font-weight:700;color:var(--soft)}
+.legend canvas{width:64px;height:60px;display:block;margin:0 auto}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.big{font-family:"Baloo 2";font-size:clamp(56px,14vw,84px);line-height:1;color:var(--tomato)}
+.caught{position:absolute;inset:0;z-index:6;display:grid;place-items:center;pointer-events:none}
+.caught[hidden]{display:none}
+.ccard{background:#fff;border:6px solid var(--sun);border-radius:22px;width:min(78%,320px);padding:12px 12px 16px;text-align:center;animation:pop .35s cubic-bezier(.3,1.6,.6,1)}
+.ccard canvas{width:200px;max-width:100%;height:170px;display:block;margin:0 auto}
+.ccard h3{color:#10223d;font-size:24px;text-transform:none}
+.ccard .bubble{font-size:30px;white-space:nowrap;display:block;margin-bottom:4px}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+.hud[hidden],.hint[hidden]{display:none}
+.hint{position:absolute;left:0;right:0;bottom:8px;text-align:center;color:#fff;font-weight:800;font-size:13px;text-shadow:0 1px 2px rgba(0,0,0,.4);z-index:2;pointer-events:none}
+</style>
+<nav class="top"><a href="/">← Mochi B. Kitchen</a><a href="/recipes/">Recipes</a><a href="/kitchen-hacks/">Kitchen Hacks</a></nav>
+<main class="wrap">
+ <div class="phone">
+  <div class="field" id="field">
+   <canvas id="cv" aria-label="Game field: move Mochi to catch falling cutlery"></canvas>
+   <div class="hud" id="hud" hidden>
+    <span class="pill t">Time<b id="time">45</b></span>
+    <span class="pill">Score<b id="score">0</b></span>
+    <span class="pill lives" id="lives" aria-label="Lives">♥♥♥</span>
+   </div>
+   <div class="hint" id="hint" hidden>Drag or use ← → to move Mochi</div>
+
+   <div class="ov" id="start">
+    <div class="panel">
+     <h1 class="title bubble">Catch the Cutlery!</h1>
+     <span class="lvl">LEVEL 1</span>
+     <div><img class="mo" src="mochi.webp" width="460" height="480" alt="Mochi B., a fluffy blue monster with golden horns, waving"></div>
+     <p style="margin:4px 0 0">Golaa goodies are falling from the sky! Move Mochi's basket to catch them. Skip the rubbish or you'll lose a heart.</p>
+     <div class="legend" id="legend"></div>
+     <p class="small">Score <b>800</b> to unlock a free sample. Golden chopsticks are worth 300!</p>
+     <div class="row"><button class="btn" id="play">Play now</button></div>
+    </div>
+   </div>
+
+   <div class="caught" id="caught" hidden>
+    <div class="ccard"><span class="bubble">You caught 'em!</span><canvas id="ccv"></canvas><h3 id="cname"></h3></div>
+   </div>
+
+   <div class="ov dim" id="end" hidden>
+    <div class="panel">
+     <img class="mo" src="mochi.webp" width="460" height="480" alt="" style="width:100px">
+     <div class="big" id="final">0</div>
+     <h2 id="endTitle" style="color:var(--blue2);font-size:32px"></h2>
+     <p id="endMsg"></p>
+     <div class="row" id="endBtns"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</main>
+
+<style>
+.claim{max-width:640px;margin:0 auto;padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.claim[hidden]{display:none}
+.claim h2{font-size:clamp(28px,5vw,40px);color:var(--blue2)}
+form{display:grid;gap:14px;margin-top:16px}
+form[hidden]{display:none}
+label{font-weight:800;display:grid;gap:6px}
+input,select,textarea{font-size:16px;min-height:46px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+textarea{min-height:84px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border:0;padding:0;margin:0}
+.samples legend{font-weight:800;margin-bottom:6px}
+.samples label{display:flex;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:700;cursor:pointer}
+.samples input,.check input{width:20px;min-height:20px;accent-color:var(--tomato);flex:none}
+.samples label:has(input:checked){border-color:var(--tomato);background:color-mix(in srgb,var(--tomato) 10%,var(--card))}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.biz[hidden]{display:none}
+.err{color:var(--tomato);font-weight:800;font-size:14px;min-height:1em}
+.left{display:inline-block;background:var(--sun);color:#10223d;border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px;margin-top:8px}
+.done{background:var(--card);border-radius:20px;padding:22px;box-shadow:0 4px 0 var(--line);margin-top:16px}
+.done[hidden]{display:none}
+.done code{font-family:"Baloo 2";font-size:28px;color:var(--tomato)}
+pre.sum{white-space:pre-wrap;background:var(--tile);border-radius:12px;padding:12px;font:14px/1.5 Nunito,sans-serif}
+@media(max-width:600px){.two,.samples{grid-template-columns:1fr}}
+footer{text-align:center;padding:24px 16px 40px}
+</style>
+<section class="claim" id="claim" hidden aria-labelledby="claimH">
+ <h2 id="claimH">Claim your free sample</h2>
+ <p>Mochi caught a sample just for you. Fill in your details, then send them to Mochi on Facebook to confirm. One claim per person, while stocks last.</p>
+ <form id="form" novalidate>
+  <fieldset class="samples">
+   <legend>Pick your sample</legend>
+   <label><input type="radio" name="sample" value="Plastic cutlery pack" checked> Plastic cutlery pack</label>
+   <label><input type="radio" name="sample" value="Wrapped chopsticks"> Wrapped chopsticks</label>
+   <label><input type="radio" name="sample" value="Wrapped stirrer and toothpick"> Wrapped stirrer and toothpick</label>
+   <label><input type="radio" name="sample" value="Restaurant wet wipes"> Restaurant wet wipes</label>
+  </fieldset>
+  <label>Full name<input id="fName" autocomplete="name" required></label>
+  <div class="two">
+   <label>Mobile number<input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="012-345 6789" required></label>
+   <label>Email<input id="fEmail" type="email" autocomplete="email" required></label>
+  </div>
+  <label>Delivery address<textarea id="fAddr" autocomplete="street-address" required></textarea></label>
+  <div class="two">
+   <label>Postcode<input id="fPost" inputmode="numeric" maxlength="5" autocomplete="postal-code" required></label>
+   <label>State<select id="fState" required><option value="">Choose…</option></select></label>
+  </div>
+  <label class="check"><input type="checkbox" id="fBiz"><span>I run a café, restaurant or food business and want my own logo on cutlery packs.</span></label>
+  <label class="biz" id="bizRow" hidden>Business name<input id="fBizName" autocomplete="organization"></label>
+  <label class="check"><input type="checkbox" id="fPdpa" required><span>I agree to Golaa Store using my details to send this sample, in line with the Personal Data Protection Act 2010.</span></label>
+  <label class="check"><input type="checkbox" id="fNews"><span>Send me Mochi's recipes, kitchen hacks and Golaa deals.</span></label>
+  <div class="err" id="err" role="alert"></div>
+  <button class="btn" type="submit">Get my claim details</button>
+ </form>
+ <div class="done" id="done" hidden>
+  <h3 style="font-size:28px;color:var(--blue2)">Almost done!</h3>
+  <p>Your claim reference is <code id="ref"></code>. To confirm your sample: <b>1.</b> tap Copy my details, <b>2.</b> open Mochi's Facebook page and send the details in a message.</p>
+  <pre class="sum" id="sum"></pre>
+  <div class="row" style="justify-content:flex-start"><button class="btn" id="copy">1. Copy my details</button><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none;background:#1877f2;box-shadow:0 4px 0 #0f56b3" href="https://www.facebook.com/profile.php?id=61590637085526" target="_blank" rel="noopener">2. Message Mochi on Facebook</a><button class="btn ghost" id="again">Play again</button></div>
+  <p class="small" id="copied" aria-live="polite"></p>
+ </div>
+</section>
+<footer class="small"><a href="/" style="color:inherit">Mochi B. Kitchen</a> · Friends of Golaa · Custom-logo cutlery packs, chopsticks, toothpicks and wet wipes at <a href="https://www.golaa.com.my" style="color:inherit">Golaa Store</a></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const GOAL=800,DUR=45;
+const cv=$("cv"),ctx=cv.getContext("2d"),field=$("field");
+const mochi=new Image();mochi.src="mochi.webp";
+let W=0,H=0,DPR=1;
+
+/* ---------- product drawings (centred at 0,0, height h) ---------- */
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h)}
+function sticks(c,h,x0){c.fillStyle="#e7c48c";c.strokeStyle="#c69a58";c.lineWidth=1;for(const dx of [-h*.05,h*.02]){rr(c,x0+dx,-h/2,h*.05,h,2);c.fill();c.stroke()}}
+function sleeve(c,h,col,pat){
+ const w=h*.24;sticks(c,h,0);
+ c.save();c.translate(0,h*.08);
+ rr(c,-w/2,-h*.36,w,h*.8,4);c.fillStyle=col;c.fill();
+ c.save();c.clip();
+ if(pat==="stripe"){c.strokeStyle="rgba(255,255,255,.6)";c.lineWidth=2;for(let y=-h*.5;y<h*.5;y+=h*.07){c.beginPath();c.moveTo(-w,y);c.quadraticCurveTo(0,y-h*.05,w,y+h*.03);c.stroke()}}
+ if(pat==="koi"){c.fillStyle="#ff6a3d";for(const [x,y] of [[-.03,-.15],[.04,.05],[-.02,.22]]){c.beginPath();c.ellipse(x*h,y*h,h*.035,h*.015,.6,0,7);c.fill()}c.fillStyle="#3aa35a";c.beginPath();c.ellipse(h*.05,-h*.02,h*.04,h*.03,0,0,7);c.fill()}
+ if(pat==="gold"){const g=c.createLinearGradient(-w,0,w,0);g.addColorStop(0,"#b8860b");g.addColorStop(.5,"#ffe680");g.addColorStop(1,"#b8860b");c.fillStyle=g;c.fillRect(-w,-h,w*2,h*2)}
+ c.restore();
+ c.fillStyle="rgba(255,255,255,.85)";c.beginPath();c.moveTo(-w/2,-h*.36);c.lineTo(w/2,-h*.36);c.lineTo(w/2,-h*.28);c.closePath();c.fill();
+ c.restore();
+ if(pat==="gold"){c.fillStyle="#fff";for(const [x,y,s] of [[-.2,-.3,.05],[.2,0,.04],[-.18,.25,.035]])star(c,x*h,y*h,s*h)}
+}
+function star(c,x,y,s){c.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,r=i%2?s*.35:s;c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}c.closePath();c.fill()}
+function bamboo(c,h){sticks(c,h,0);c.fillStyle="#fff";rr(c,-h*.08,-h*.05,h*.16,h*.1,2);c.fill()}
+function pack(c,h){
+ const w=h*.62,hh=h*.9;
+ rr(c,-w/2,-hh/2,w,hh,8);c.fillStyle="rgba(235,245,255,.85)";c.fill();c.strokeStyle="#9fb6cf";c.lineWidth=2;c.stroke();
+ c.fillStyle="#1a1a1a";
+ const top=-hh*.36,len=hh*.72;
+ c.fillRect(-w*.3,top+len*.25,w*.06,len*.75);for(let i=0;i<3;i++)c.fillRect(-w*.33+i*w*.045,top,w*.025,len*.3);
+ c.beginPath();c.ellipse(-w*.02,top+len*.12,w*.07,len*.13,0,0,7);c.fill();c.fillRect(-w*.045,top+len*.22,w*.05,len*.78);
+ c.beginPath();c.moveTo(w*.2,top);c.quadraticCurveTo(w*.3,top+len*.2,w*.24,top+len*.45);c.lineTo(w*.2,top+len*.45);c.fill();c.fillRect(w*.19,top+len*.45,w*.05,len*.55);
+ c.fillStyle="#fff";rr(c,-w*.4,hh*.28,w*.8,hh*.14,4);c.fill();c.fillStyle="#2f7de1";c.font=`800 ${hh*.1}px "Baloo 2",sans-serif`;c.textAlign="center";c.textBaseline="middle";c.fillText("YOUR LOGO",0,hh*.355);
+ c.fillStyle="rgba(255,255,255,.6)";c.fillRect(-w*.45,-hh*.45,w*.12,hh*.9);
+}
+function stirrer(c,h){const w=h*.2;rr(c,-w/2,-h/2,w,h,4);c.fillStyle="#d8b27c";c.fill();c.fillStyle="#3f7a3a";c.beginPath();c.ellipse(0,-h*.05,w*.32,h*.16,.3,0,7);c.fill();c.strokeStyle="#2c5a28";c.lineWidth=1.5;c.beginPath();c.moveTo(-w*.1,h*.1);c.lineTo(w*.1,-h*.2);c.stroke()}
+function toothpick(c,h){c.fillStyle="#e7c48c";c.fillRect(-h*.015,-h*.5,h*.03,h);c.fillStyle="#e2352a";rr(c,-h*.05,-h*.3,h*.1,h*.7,3);c.fill();c.strokeStyle="rgba(255,255,255,.7)";c.lineWidth=1.5;for(let y=-h*.25;y<h*.35;y+=h*.08){c.beginPath();c.moveTo(-h*.05,y);c.lineTo(h*.05,y+h*.03);c.stroke()}}
+function wipes(c,h){const w=h*.7,hh=h*.55;rr(c,-w/2,-hh/2,w,hh,6);c.fillStyle="#29a6e0";c.fill();c.fillStyle="#fff";c.beginPath();c.ellipse(-w*.22,-hh*.05,w*.13,hh*.2,0,0,7);c.fill();c.font=`800 ${hh*.26}px "Baloo 2",sans-serif`;c.textAlign="left";c.textBaseline="middle";c.fillText("wipes",-w*.05,0);c.strokeStyle="rgba(255,255,255,.7)";c.setLineDash([3,3]);c.strokeRect(-w/2+3,-hh/2+3,w-6,hh-6);c.setLineDash([])}
+function trash(c,h){c.fillStyle="#8d969f";c.beginPath();const n=11;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,r=h*(.28+((i*7)%3)*.05);c.lineTo(Math.cos(a)*r,Math.sin(a)*r)}c.closePath();c.fill();c.strokeStyle="#5f676f";c.lineWidth=2;c.beginPath();c.moveTo(-h*.12,-h*.05);c.lineTo(h*.05,h*.08);c.moveTo(0,-h*.18);c.lineTo(h*.12,-h*.02);c.stroke();c.fillStyle="#5f676f";c.font=`800 ${h*.2}px sans-serif`;c.textAlign="center";c.fillText("✕",0,h*.42)}
+function peel(c,h){c.fillStyle="#f2d23a";c.strokeStyle="#6b4f12";c.lineWidth=2;for(const a of [-.7,0,.7]){c.save();c.rotate(a);c.beginPath();c.ellipse(0,h*.12,h*.08,h*.26,0,0,7);c.fill();c.stroke();c.restore()}c.fillStyle="#6b4f12";c.fillRect(-h*.04,-h*.2,h*.08,h*.12)}
+
+const KINDS={
+ redsleeve:{name:"Wrapped chopsticks",pts:100,draw:(c,h)=>sleeve(c,h,"#e2352a","stripe"),w:.25,weight:4},
+ koisleeve:{name:"Koi-print chopsticks",pts:100,draw:(c,h)=>sleeve(c,h,"#7fd0e8","koi"),w:.25,weight:3},
+ bamboo:{name:"Bamboo chopsticks",pts:100,draw:bamboo,w:.15,weight:3},
+ pack:{name:"Custom-logo cutlery pack",pts:150,draw:pack,w:.62,weight:4},
+ stirrer:{name:"Wrapped stirrer",pts:100,draw:stirrer,w:.2,weight:3},
+ toothpick:{name:"Wrapped toothpick",pts:100,draw:toothpick,w:.12,weight:3},
+ wipes:{name:"Restaurant wet wipes",pts:100,draw:wipes,w:.7,weight:3},
+ gold:{name:"Golden chopsticks bonus",pts:300,draw:(c,h)=>sleeve(c,h,"#d4a017","gold"),w:.25,weight:.6},
+ trash:{name:"Rubbish",pts:0,bad:true,draw:trash,w:.6,weight:2.2},
+ peel:{name:"Banana peel",pts:0,bad:true,draw:peel,w:.5,weight:1.4}
+};
+const pool=Object.entries(KINDS);
+function pickKind(){const tot=pool.reduce((s,[,k])=>s+k.weight,0);let r=Math.random()*tot;for(const [id,k] of pool){if((r-=k.weight)<=0)return id}return "pack"}
+
+function thumb(canvas,id,h){const r={width:canvas.offsetWidth,height:canvas.offsetHeight},d=window.devicePixelRatio||1;canvas.width=r.width*d;canvas.height=r.height*d;const c=canvas.getContext("2d");c.scale(d,d);c.translate(r.width/2,r.height/2);KINDS[id].draw(c,h||r.height*.85)}
+$("legend").innerHTML=["pack","redsleeve","trash"].map(id=>`<div><canvas data-k="${id}"></canvas>${id==="trash"?"Avoid rubbish":KINDS[id].name}</div>`).join("");
+
+/* ---------- scenery ---------- */
+let bgCanvas=null;
+function buildBg(){
+ bgCanvas=document.createElement("canvas");bgCanvas.width=W*DPR;bgCanvas.height=H*DPR;const c=bgCanvas.getContext("2d");c.scale(DPR,DPR);
+ let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#2b8cf0");g.addColorStop(.6,"#8fd0ff");c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.fillStyle="rgba(255,255,255,.9)";for(const [x,y,s] of [[.75,.28,1],[.2,.4,.7],[.9,.5,.6]]){const X=x*W,Y=y*H,S=s*W*.08;c.beginPath();c.arc(X,Y,S,0,7);c.arc(X+S,Y+S*.2,S*.8,0,7);c.arc(X-S,Y+S*.3,S*.7,0,7);c.arc(X+S*.2,Y+S*.5,S*.8,0,7);c.fill()}
+ const hill=(y,col,amp,ph)=>{c.fillStyle=col;c.beginPath();c.moveTo(0,H);for(let x=0;x<=W;x+=8)c.lineTo(x,y+Math.sin(x/W*Math.PI*1.4+ph)*amp);c.lineTo(W,H);c.fill()};
+ hill(H*.62,"#7fd35a",H*.03,0);hill(H*.7,"#4fbf3a",H*.025,2);
+ g=c.createLinearGradient(0,H*.72,0,H);g.addColorStop(0,"#3aa82c");g.addColorStop(1,"#2a8a20");c.fillStyle=g;c.fillRect(0,H*.78,W,H);
+}
+function resize(){
+ const r=field.getBoundingClientRect();W=r.width;H=r.height;DPR=Math.min(window.devicePixelRatio||1,2);
+ cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);buildBg();
+ if(!st.on)st.px=st.tx=W/2;
+ document.querySelectorAll("#legend canvas").forEach(k=>thumb(k,k.dataset.k));
+ if(!st.on)render(0);
+}
+
+/* ---------- game state ---------- */
+const st={on:false,paused:false,score:0,lives:3,t:DUR,items:[],fx:[],px:0,tx:0,spawnT:0,level:1,seen:new Set(),last:0,keys:{},banner:0,raf:0};
+function basket(){const bw=Math.max(80,W*.26),mh=H*.2,y=H-mh*.42;return{bw,mh,y,x:st.px}}
+function render(dt){
+ if(!bgCanvas||!W)return;
+ ctx.clearRect(0,0,W,H);ctx.drawImage(bgCanvas,0,0,W,H);
+ const ih=Math.max(46,H*.1);
+ for(const it of st.items){ctx.save();ctx.translate(it.x,it.y);ctx.rotate(it.rot);KINDS[it.k].draw(ctx,ih);ctx.restore()}
+ const b=basket(),mw=b.mh*460/480;
+ ctx.fillStyle="rgba(0,0,0,.18)";ctx.beginPath();ctx.ellipse(b.x,H-6,mw*.45,8,0,0,7);ctx.fill();
+ if(mochi.complete&&mochi.naturalWidth)ctx.drawImage(mochi,b.x-mw/2,H-b.mh-4,mw,b.mh);
+ // wicker basket
+ const bx=b.x-b.bw/2,by=b.y-b.mh*.05,bh=b.mh*.3;
+ ctx.fillStyle="#b9773a";ctx.beginPath();ctx.moveTo(bx,by);ctx.lineTo(bx+b.bw,by);ctx.lineTo(bx+b.bw*.86,by+bh);ctx.lineTo(bx+b.bw*.14,by+bh);ctx.closePath();ctx.fill();
+ ctx.save();ctx.clip();ctx.strokeStyle="#8a5426";ctx.lineWidth=2;for(let y=by+5;y<by+bh;y+=7){ctx.beginPath();ctx.moveTo(bx,y);ctx.lineTo(bx+b.bw,y);ctx.stroke()}for(let x=bx;x<bx+b.bw;x+=10){ctx.beginPath();ctx.moveTo(x,by);ctx.lineTo(x+4,by+bh);ctx.stroke()}ctx.restore();
+ rr(ctx,bx-4,by-7,b.bw+8,12,6);ctx.fillStyle="#d79a55";ctx.fill();
+ for(const f of st.fx){ctx.globalAlpha=Math.max(0,f.life);ctx.font=`800 ${f.size}px "Baloo 2",sans-serif`;ctx.textAlign="center";ctx.lineWidth=5;ctx.strokeStyle=f.bad?"#5f676f":"#1d5fb8";ctx.strokeText(f.txt,f.x,f.y);ctx.fillStyle=f.bad?"#fff":"#ffd23f";ctx.fillText(f.txt,f.x,f.y);ctx.globalAlpha=1}
+ if(st.banner>0){ctx.globalAlpha=Math.min(1,st.banner);ctx.font=`800 ${Math.min(64,W*.14)}px "Baloo 2",sans-serif`;ctx.textAlign="center";ctx.lineWidth=8;ctx.strokeStyle="#1d5fb8";ctx.strokeText("LEVEL "+st.level,W/2,H*.4);ctx.fillStyle="#fff";ctx.fillText("LEVEL "+st.level,W/2,H*.4);ctx.globalAlpha=1}
+}
+function hud(){$("time").textContent=Math.ceil(st.t);$("score").textContent=st.score;$("lives").textContent="♥".repeat(st.lives)+"♡".repeat(3-st.lives);$("lives").setAttribute("aria-label",st.lives+" lives left")}
+function loop(now){
+ const dt=Math.min(.05,(now-st.last)/1000);st.last=now;
+ if(st.on&&!st.paused){
+  st.t=Math.max(0,st.t-dt);
+  const lvl=1+Math.floor(st.score/400);if(lvl>st.level){st.level=lvl;st.banner=1.6}
+  st.banner=Math.max(0,st.banner-dt);
+  const sp=W*1.1;if(st.keys.l)st.tx-=sp*dt;if(st.keys.r)st.tx+=sp*dt;
+  const b0=basket();st.tx=Math.max(b0.bw/2,Math.min(W-b0.bw/2,st.tx));st.px+=(st.tx-st.px)*Math.min(1,dt*14);
+  st.spawnT-=dt;if(st.spawnT<=0){const k=pickKind(),m=H*.06;st.items.push({k,x:m+Math.random()*(W-2*m),y:-H*.08,vy:H*(.26+.07*st.level)*(.85+Math.random()*.3),rot:(Math.random()-.5)*.6,vr:(Math.random()-.5)*1.5});st.spawnT=Math.max(.35,.95-.1*st.level)*(.7+Math.random()*.6)}
+  const b=basket();
+  for(let i=st.items.length-1;i>=0;i--){
+   const it=st.items[i];it.y+=it.vy*dt;it.rot+=it.vr*dt;
+   if(it.y>b.y-b.mh*.08&&it.y<b.y+b.mh*.1&&Math.abs(it.x-b.x)<b.bw/2){
+    st.items.splice(i,1);const K=KINDS[it.k];
+    if(K.bad){st.lives--;st.fx.push({txt:"Yuck!",x:it.x,y:b.y-40,life:1,size:30,bad:true});if(navigator.vibrate)try{navigator.vibrate(80)}catch(e){}}
+    else{st.score+=K.pts;st.fx.push({txt:"+"+K.pts,x:it.x,y:b.y-40,life:1,size:K.pts>100?40:32});if(!st.seen.has(it.k)&&it.k!=="gold"){st.seen.add(it.k);showCaught(it.k)}}
+   }else if(it.y>H+60)st.items.splice(i,1);
+  }
+  for(let i=st.fx.length-1;i>=0;i--){const f=st.fx[i];f.y-=60*dt;f.life-=dt*1.2;if(f.life<=0)st.fx.splice(i,1)}
+  hud();
+  if(st.t<=0||st.lives<=0)finish();
+ }
+ render(dt);
+ st.raf=requestAnimationFrame(loop);
+}
+function showCaught(id){
+ st.paused=true;$("caught").hidden=false;$("cname").textContent=KINDS[id].name;
+ requestAnimationFrame(()=>thumb($("ccv"),id,130));
+ setTimeout(()=>{$("caught").hidden=true;st.paused=false;st.last=performance.now()},1300);
+}
+function start(){
+ Object.assign(st,{on:true,paused:false,score:0,lives:3,t:DUR,items:[],fx:[],spawnT:.4,level:1,banner:1.4,last:performance.now()});st.seen=new Set();st.px=st.tx=W/2;
+ $("start").hidden=true;$("end").hidden=true;$("claim").hidden=true;$("hud").hidden=false;$("hint").hidden=false;setTimeout(()=>$("hint").hidden=true,3500);
+ hud();field.focus({preventScroll:true});
+}
+function finish(){
+ st.on=false;st.items=[];$("hud").hidden=true;
+ const win=st.score>=GOAL;
+ $("final").textContent=st.score;
+ $("endTitle").textContent=win?"You caught 'em all!":st.lives<=0?"Too much rubbish!":"So close!";
+ $("endMsg").textContent=win?"Mochi's basket is full of Golaa goodies. Claim your free sample below.":"Score "+GOAL+" to unlock a free sample. Only "+(GOAL-st.score)+" more to go!";
+ $("endBtns").innerHTML=win?'<button class="btn" id="toClaim">Claim my sample</button><button class="btn ghost" id="retry">Play again</button>':'<button class="btn" id="retry">Try again</button>';
+ $("retry").onclick=start;
+ if(win)$("toClaim").onclick=()=>{$("claim").hidden=false;$("claim").scrollIntoView({behavior:"smooth"});setTimeout(()=>$("fName").focus({preventScroll:true}),400)};
+ $("end").hidden=false;
+}
+
+/* ---------- controls ---------- */
+field.tabIndex=0;
+const toX=e=>{const r=field.getBoundingClientRect();st.tx=e.clientX-r.left};
+field.addEventListener("pointerdown",e=>{if(!st.on||e.target.closest("button"))return;toX(e);field.setPointerCapture?.(e.pointerId)});
+field.addEventListener("pointermove",e=>{if(!st.on)return;if(e.pointerType==="mouse"||e.buttons)toX(e)});
+addEventListener("keydown",e=>{if(!st.on)return;if(["ArrowLeft","a","A"].includes(e.key)){st.keys.l=true;e.preventDefault()}if(["ArrowRight","d","D"].includes(e.key)){st.keys.r=true;e.preventDefault()}});
+addEventListener("keyup",e=>{if(["ArrowLeft","a","A"].includes(e.key))st.keys.l=false;if(["ArrowRight","d","D"].includes(e.key))st.keys.r=false});
+document.addEventListener("visibilitychange",()=>{st.last=performance.now()});
+$("play").onclick=start;
+const ro=new ResizeObserver(resize);ro.observe(field);
+mochi.onload=()=>{if(!st.on)render(0)};
+st.last=performance.now();st.raf=requestAnimationFrame(loop);
+if(document.fonts)document.fonts.ready.then(()=>document.querySelectorAll("#legend canvas").forEach(k=>thumb(k,k.dataset.k)));
+
+/* ---------- claim form ---------- */
+const states=["Johor","Kedah","Kelantan","Kuala Lumpur","Labuan","Melaka","Negeri Sembilan","Pahang","Penang","Perak","Perlis","Putrajaya","Sabah","Sarawak","Selangor","Terengganu"];
+$("fState").insertAdjacentHTML("beforeend",states.map(s=>`<option>${s}</option>`).join(""));
+$("fBiz").onchange=()=>{$("bizRow").hidden=!$("fBiz").checked};
+let claimed=[];try{claimed=JSON.parse(localStorage.getItem("mochiCutleryClaims")||"[]")}catch(e){}
+const normPhone=v=>v.replace(/[^\d]/g,"").replace(/^60/,"0");
+let summary="";
+$("form").addEventListener("submit",e=>{
+ e.preventDefault();
+ const v={name:$("fName").value.trim(),phone:normPhone($("fPhone").value),email:$("fEmail").value.trim(),addr:$("fAddr").value.trim(),post:$("fPost").value.trim(),state:$("fState").value,sample:document.querySelector('input[name=sample]:checked').value,biz:$("fBiz").checked?($("fBizName").value.trim()||"Yes"):"No"};
+ let msg="";
+ if(!v.name)msg="Please enter your name.";
+ else if(!/^01\d{8,9}$/.test(v.phone))msg="Please enter a valid Malaysian mobile number, like 012-345 6789.";
+ else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email))msg="Please check your email address.";
+ else if(!v.addr)msg="Please enter your delivery address.";
+ else if(!/^\d{5}$/.test(v.post))msg="Postcode should be 5 digits.";
+ else if(!v.state)msg="Please choose your state.";
+ else if(!$("fPdpa").checked)msg="Please agree to the data consent so we can send your sample.";
+ else if(claimed.includes(v.phone))msg="This number has already claimed a sample. One per person, thanks!";
+ $("err").textContent=msg;if(msg)return;
+ claimed.push(v.phone);try{localStorage.setItem("mochiCutleryClaims",JSON.stringify(claimed))}catch(e){}
+ const ref="MOCHI-"+Math.random().toString(36).slice(2,7).toUpperCase();
+ summary=`Ref: ${ref}\nSample: ${v.sample}\nName: ${v.name}\nPhone: ${v.phone}\nEmail: ${v.email}\nAddress: ${v.addr}, ${v.post} ${v.state}\nF&B business / custom logo: ${v.biz}\nNewsletter: ${$("fNews").checked?"Yes":"No"}\nGame score: ${st.score}`;
+ $("ref").textContent=ref;$("sum").textContent=summary;
+ $("form").hidden=true;$("done").hidden=false;$("done").scrollIntoView({behavior:"smooth",block:"center"});
+});
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(summary);$("copied").textContent="Copied! Now open Facebook and paste it in a message to Mochi."}catch(e){$("copied").textContent="Couldn't copy here. Select the text above instead."}};
+$("again").onclick=()=>{$("form").reset();$("bizRow").hidden=true;$("form").hidden=false;$("done").hidden=true;window.scrollTo({top:0,behavior:"smooth"});start()};
+}
+</script>
+</body>
+</html>

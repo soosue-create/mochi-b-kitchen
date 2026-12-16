@@ -30,7 +30,7 @@ const PRODUCTS = {
  classiwipesCW301:{brand:"Classiwipes",name:"CW301 Wet Wipes (1X thick)",url:P+"2000-pcs-classiwipes-301-restaurant-individually-wrapped-wet-wipes",img:W("ff1b7d_f0431109758c4e65812639e50d59c643~mv2.jpg")}
 };
 const POSTS = [
- {id:"salmon-broccoli-casserole",title:"Cheesy salmon and broccoli egg bake that lifts right out",date:"16 Dec 2026",cat:"Easy meals",col:"#f0a400",icon:"cake",
+ {id:"salmon-broccoli-casserole",title:"Cheesy salmon and broccoli egg bake that lifts right out",date:"16 Dec 2026",cat:"Easy meals",col:"#f0a400",icon:"cake",img:"salmon-broccoli-casserole.webp",alt:"Golden cheesy salmon and broccoli egg bake with cherry tomatoes, lifted out of the tin on Hagen's parchment paper, with one thick slice cut on a wooden board",
   intro:"Salmon, broccoli and cherry tomatoes in a parchment-lined tin, an easy egg and cream mix poured over, then a thick layer of mozzarella on top. Bake until golden and bubbly, and you get soft, custardy egg with big chunks of salmon in every slice. One tin, dinner done. And because the tin is lined with Hagen's parchment, you just lift the whole bake out and slice. No scraping baked-on egg and cheese off the tin!",
   facts:["Serves 3 to 4","Prep 15 min","Oven 190°C","Bake 25 to 30 min"],
   ingredients:["Hagen's P500 Parchment Paper","250 g salmon fillet, skin removed","200 g broccoli","100 g cherry tomatoes","150 g grated mozzarella","4 eggs","100 to 120 ml cooking cream","Salt, black pepper and dried oregano, to taste"],
